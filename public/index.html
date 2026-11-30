@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexis Maleniza | Full-Stack Web & App Developer</title>
+  <meta name="description" content="Full-stack web and app developer and social media manager from Dasmariñas, Cavite. I build and grow SmartPropertyPH with PHP, JavaScript and SQL, build apps with Node.js and React, and run the content, campaigns and SEO behind it.">
+  <meta property="og:title" content="Alexis Maleniza | Full-Stack Web & App Developer">
+  <meta property="og:description" content="I build web and mobile apps, then bring people to them. Full-stack developer and social media manager from Cavite.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4f2ee">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- Set theme before first paint to avoid a flash. -->
+  <script>
+    (() => {
+      let t = 'light';
+      try { t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+      document.documentElement.dataset.theme = t;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-reveal');
+        setTimeout(() => { if (!window.__revealReady) document.documentElement.classList.remove('js-reveal'); }, 2500);
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alexis Clevin M. Maleniza",
+    "jobTitle": ["Full-Stack Web & App Developer", "Social Media Manager"],
+    "sameAs": ["https://github.com/clevinmal", "https://www.linkedin.com/in/alexis-clevin-maleniza-649275451/", "https://www.credly.com/users/alexis-clevin-maleniza"],
+    "worksFor": { "@type": "Organization", "name": "JAS Realty" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Dasmariñas", "addressRegion": "Cavite", "addressCountry": "PH" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Kolehiyo ng Lungsod ng Dasmariñas" },
+    "image": "assets/alexis-portrait.webp",
+    "knowsAbout": ["PHP", "Node.js", "Python", "JavaScript", "MySQL", "React", "React Native", "Flutter", "Technical SEO", "Social media marketing", "AI chatbot integration", "Claude Code", "AI-assisted development"]
+  }
+  </script>
+</head>
+
+<body class="bg-canvas font-sans text-ink antialiased">
+  <!-- L0: ambient background that the glass blurs -->
+  <div class="ambient" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===================== NAV (glass) ===================== -->
+  <header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+    <nav class="glass nav-glass relative mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full py-1.5 pr-1.5 pl-2" aria-label="Main">
+      <span class="nav-progress" aria-hidden="true"></span>
+      <a href="#top" class="flex items-center px-3 py-1.5 font-semibold tracking-tight" aria-label="Alexis Maleniza, back to top">
+        <!-- Cycles name → roles (main.js). All phrases share one grid cell, so the width never jumps. -->
+        <span class="rotator" aria-hidden="true">
+          <span class="is-active">Alexis Maleniza</span>
+          <span>Full-Stack Web Developer</span>
+          <span>Social Media Manager</span>
+          <span>SEO Specialist</span>
+        </span>
+      </a>
+
+      <ul class="nav-list relative hidden items-center gap-0.5 text-sm lg:flex">
+        <li class="nav-pill" role="presentation" aria-hidden="true"></li>
+        <li><a class="nav-link" href="#work">Work</a></li>
+        <li><a class="nav-link" href="#content">Content</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#experience">Experience</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-1">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to dark mode">
+          <svg class="size-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="hidden size-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a href="#contact" class="btn-ink btn-sm btn-cta hidden sm:inline-flex">
+          <span class="shine" aria-hidden="true"></span>
+          <span class="spark spark-in" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg></span>
+          Hire me
+          <span class="spark spark-a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg></span>
+          <span class="spark spark-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg></span>
+        </a>
+        <button id="menuBtn" class="icon-btn lg:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="glass mx-auto mt-2 max-w-6xl p-2 lg:hidden" hidden>
+      <ul class="grid gap-0.5 text-base">
+        <li><a class="nav-link" href="#work">Work</a></li>
+        <li><a class="nav-link" href="#content">Content</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#experience">Experience</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="grid gap-2 p-1.5">
+          <a href="#contact" class="btn-ink btn-cta w-full justify-center"><span class="shine" aria-hidden="true"></span><span class="spark spark-in" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg></span>Hire me</a>
+          <a href="assets/Alexis-Maleniza-Resume.pdf" class="btn-ghost w-full justify-center" download>Download resume <span aria-hidden="true">↓</span></a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-28">
+
+    <!-- ===================== HERO BENTO ===================== -->
+    <section aria-label="Introduction" class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+
+      <!-- Intro (load sequence: data-intro + --d delays, words slide up from a mask) -->
+      <div class="glass tile flex flex-col justify-between gap-10 p-6 sm:p-8 col-span-2 lg:row-span-2" data-intro style="--d:.05s">
+        <div>
+          <div class="flex items-center gap-3" data-intro style="--d:.15s">
+            <img src="assets/alexis-avatar.webp" alt="Alexis Maleniza" width="48" height="48" class="size-12 rounded-full object-cover ring-1 ring-line">
+            <div class="text-sm leading-tight">
+              <p class="font-medium">Alexis Clevin Maleniza</p>
+              <p class="mt-1 flex items-center gap-2 text-muted"><span class="status-dot"></span>Open to full-stack roles &amp; freelance</p>
+            </div>
+          </div>
+          <h1 class="hero-title mt-6 text-[clamp(2.2rem,10cqi,3.4rem)] leading-[1.06] font-semibold tracking-[-0.03em]" aria-label="I build web and mobile apps, then bring people to them.">
+            <span class="w" aria-hidden="true"><span style="--i:0">I</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:1">build</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:2">web</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:3">and</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:4">mobile</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:5">apps,</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:6">then</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:7">bring</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:8">people</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:9">to</span></span>
+            <span class="w" aria-hidden="true"><span style="--i:10">them.</span></span>
+          </h1>
+          <p class="mt-5 max-w-md text-base text-muted sm:text-lg" data-intro style="--d:.65s">
+            Full-stack developer and social media manager from Cavite. I build with React, Node.js, PHP, Python and SQL, and I run the content, campaigns and SEO that turn visitors into customers.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3" data-intro style="--d:.78s">
+          <a href="#work" class="btn-ink">See my work <span aria-hidden="true">→</span></a>
+          <a href="assets/Alexis-Maleniza-Resume.pdf" class="btn-ghost" download>Download resume <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <!-- Recent work showcase: web → short-form video → brand design (main.js cycles it) -->
+      <div class="glass tile showcase group flex flex-col p-4 sm:p-5 col-span-2 lg:row-span-2" data-intro style="--d:.2s"
+           aria-roledescription="carousel" aria-label="Recent work">
+        <div class="flex items-start justify-between gap-4 px-1">
+          <div class="min-w-0">
+            <p class="label">Recent work · <span class="sc-kind">Web platform</span></p>
+            <h2 class="sc-title mt-1 text-xl font-semibold tracking-tight">SmartPropertyPH</h2>
+            <p class="sc-desc mt-1 text-sm text-muted">Custom-built real-estate platform with an AI chatbot</p>
+          </div>
+          <a class="sc-go grid size-9 flex-none place-items-center rounded-full border border-line transition hover:bg-[var(--glass-hi)]" href="#work" aria-label="Go to SmartPropertyPH"><span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="sc-stage mt-4">
+          <!-- 1. Web platform -->
+          <a class="sc-slide is-on" href="#work" data-kind="Web platform" data-title="SmartPropertyPH" data-desc="Custom-built real-estate platform with an AI chatbot" aria-label="SmartPropertyPH, web platform">
+            <div class="browser sc-browser">
+              <div class="browser-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="browser-url">smartpropertyph.com</span>
+                <span class="sc-loadbar" aria-hidden="true"></span>
+              </div>
+              <div class="sc-page"><img src="/assets/smartpropertyph.webp" alt="" width="1200" height="750" fetchpriority="high"></div>
+            </div>
+          </a>
+          <!-- 2. Short-form video -->
+          <a class="sc-slide" href="#content" data-kind="Short-form video" data-title="Property walkthroughs" data-desc="Reels and promos for real-estate accounts on TikTok and Facebook" aria-label="Property walkthrough reels">
+            <img class="sc-backdrop" src="/assets/social/preselling-promo-poster.webp" alt="" width="540" height="960" loading="lazy">
+            <div class="sc-phone">
+              <img src="/assets/social/preselling-promo-poster.webp" alt="" width="540" height="960" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/social/preselling-promo-preview.mp4"></video>
+            </div>
+          </a>
+          <!-- 3. Brand design -->
+          <a class="sc-slide" href="#content" data-kind="Brand design" data-title="Punk Archives" data-desc="Product drops, promos and teasers for a thrift brand" aria-label="Punk Archives brand design">
+            <div class="sc-fan">
+              <img src="/assets/social/punk-monster-hoodie-thumb.webp" alt="" width="640" height="752" loading="lazy">
+              <img src="/assets/social/punk-jack-tee-thumb.webp" alt="" width="640" height="752" loading="lazy">
+              <img src="/assets/social/punk-tees-coming-soon-thumb.webp" alt="" width="640" height="752" loading="lazy">
+            </div>
+          </a>
+        </div>
+
+        <div class="sc-dots mt-3" aria-label="Choose a showcase slide">
+          <button class="sc-dot" type="button" aria-label="Show web platform" aria-current="true"></button>
+          <button class="sc-dot" type="button" aria-label="Show short-form video"></button>
+          <button class="sc-dot" type="button" aria-label="Show brand design"></button>
+        </div>
+      </div>
+
+      <!-- Full-stack toolkit: a stack diagram, top (browser) to bottom (deploy), with proof of use per layer -->
+      <div class="glass tile col-span-2 flex flex-col gap-5 p-5 sm:p-6 lg:col-span-4" data-intro style="--d:.42s">
+        <div>
+          <p class="label">Full-stack toolkit</p>
+          <p class="mt-1.5 max-w-md text-lg leading-snug font-semibold tracking-tight">From the interface to the server, the database and the deploy.</p>
+        </div>
+
+        <ol class="layers flex flex-1 flex-col justify-between" aria-label="Technology stack by layer">
+          <li class="layer">
+            <div class="layer-body grid gap-2 @md:grid-cols-[6.5rem_minmax(0,1fr)] @md:gap-4">
+              <p class="label pt-1">Front end</p>
+              <div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/react.svg)"></i>React</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/javascript.svg)"></i>JavaScript</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/tailwindcss.svg)"></i>Tailwind CSS</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/html5.svg)"></i>HTML/CSS</span>
+                </div>
+                <p class="proof">SmartPropertyPH's interface, two sample builds and this portfolio.</p>
+              </div>
+            </div>
+          </li>
+          <li class="layer">
+            <div class="layer-body grid gap-2 @md:grid-cols-[6.5rem_minmax(0,1fr)] @md:gap-4">
+              <p class="label pt-1">Back end</p>
+              <div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/php.svg)"></i>PHP</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/nodedotjs.svg)"></i>Node.js</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/python.svg)"></i>Python</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/socketdotio.svg)"></i>Socket.IO</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/sparkle.svg)"></i>AI integrations</span>
+                </div>
+                <p class="proof">PHP behind SmartPropertyPH and its AI chatbot. Node.js, Python and Socket.IO for apps and real-time features.</p>
+              </div>
+            </div>
+          </li>
+          <li class="layer">
+            <div class="layer-body grid gap-2 @md:grid-cols-[6.5rem_minmax(0,1fr)] @md:gap-4">
+              <p class="label pt-1">Data</p>
+              <div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/mysql.svg)"></i>MySQL</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/postgresql.svg)"></i>PostgreSQL</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/redis.svg)"></i>Redis</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/database.svg)"></i>NoSQL</span>
+                </div>
+                <p class="proof">SQL behind SmartPropertyPH's property listings.</p>
+              </div>
+            </div>
+          </li>
+          <li class="layer">
+            <div class="layer-body grid gap-2 @md:grid-cols-[6.5rem_minmax(0,1fr)] @md:gap-4">
+              <p class="label pt-1">Mobile</p>
+              <div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/react.svg)"></i>React Native</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/flutter.svg)"></i>Flutter</span>
+                </div>
+                <p class="proof">Cross-platform apps for iOS and Android from one codebase.</p>
+              </div>
+            </div>
+          </li>
+          <li class="layer">
+            <div class="layer-body grid gap-2 @md:grid-cols-[6.5rem_minmax(0,1fr)] @md:gap-4">
+              <p class="label pt-1">Deploy</p>
+              <div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/github.svg)"></i>Git &amp; GitHub</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/netlify.svg)"></i>Netlify</span>
+                  <span class="chip"><i class="ico" style="--i:url(/assets/icons/lock.svg)"></i>DNS &amp; SSL</span>
+                </div>
+                <p class="proof">Domain and SSL for smartpropertyph.com. Netlify for this site and my sample builds.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Currently -->
+      <div class="glass tile lift flex flex-col justify-between gap-5 p-4 sm:p-5" data-intro style="--d:.5s">
+        <p class="label">Currently</p>
+        <div>
+          <p class="text-lg font-semibold tracking-tight">JAS Realty</p>
+          <p class="mt-1 text-sm text-muted">Part-time full-stack developer &amp; digital marketing specialist</p>
+          <p class="mt-3 font-mono text-xs text-muted">2024 to present</p>
+        </div>
+      </div>
+
+      <!-- Search & speed -->
+      <div class="glass tile lift flex flex-col justify-between gap-5 p-4 sm:p-5" data-intro style="--d:.56s">
+        <p class="label">Search &amp; speed</p>
+        <div>
+          <p class="text-lg leading-snug font-semibold tracking-tight">Sites people can find, that open fast.</p>
+          <p class="mt-1 text-sm text-muted">Technical SEO, speed audits, Search Console &amp; Analytics.</p>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <a href="#content" class="glass tile lift flex flex-col justify-between gap-5 p-4 sm:p-5" data-intro style="--d:.62s">
+        <p class="label flex items-center justify-between">Social &amp; content <span aria-hidden="true">↓</span></p>
+        <div>
+          <p class="text-lg leading-snug font-semibold tracking-tight">Campaigns that sell listings.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip"><i class="ico" style="--i:url(/assets/icons/facebook.svg)"></i>Facebook</span><span class="chip"><i class="ico" style="--i:url(/assets/icons/instagram.svg)"></i>Instagram</span><span class="chip"><i class="ico" style="--i:url(/assets/icons/tiktok.svg)"></i>TikTok</span><span class="chip"><i class="ico" style="--i:url(/assets/icons/youtube.svg)"></i>YouTube</span></div>
+        </div>
+      </a>
+
+      <!-- AI -->
+      <div class="glass tile lift flex flex-col justify-between gap-5 p-4 sm:p-5" data-intro style="--d:.68s">
+        <p class="label">AI-assisted</p>
+        <div>
+          <p class="text-lg leading-snug font-semibold tracking-tight">AI in my workflow and in what I ship.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip chip-ink"><i class="ico" style="--i:url(/assets/icons/claude.svg)"></i>Claude Code</span><span class="chip"><i class="ico" style="--i:url(/assets/icons/sparkle.svg)"></i>AI chatbot</span></div>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="glass tile lift flex flex-col justify-between gap-5 p-4 sm:p-5 col-span-2 md:col-span-1 lg:col-span-2" data-intro style="--d:.74s">
+        <p class="label">Based in</p>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-lg font-semibold tracking-tight">Dasmariñas, Cavite, Philippines</p>
+            <p class="mt-1 text-sm text-muted">Open to full-stack roles: remote, hybrid or on-site.</p>
+          </div>
+          <p class="font-mono text-sm text-muted"><span id="localTime">--:--</span> PHT</p>
+        </div>
+      </div>
+
+      <!-- Education & links -->
+      <div class="glass tile lift flex flex-col justify-between gap-5 p-4 sm:p-5 col-span-2 md:col-span-1 lg:col-span-2" data-intro style="--d:.8s">
+        <p class="label">Studying</p>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-lg font-semibold tracking-tight">BS Information Systems</p>
+            <p class="mt-1 text-sm text-muted">Kolehiyo ng Lungsod ng Dasmariñas</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a class="btn-ghost btn-sm" href="https://github.com/clevinmal" target="_blank" rel="me noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn-ghost btn-sm" href="https://www.linkedin.com/in/alexis-clevin-maleniza-649275451/" target="_blank" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="btn-ghost btn-sm" href="https://www.credly.com/users/alexis-clevin-maleniza" target="_blank" rel="me noopener">Credly <span aria-hidden="true">↗</span></a>
+            <a class="btn-ghost btn-sm" href="https://drive.google.com/drive/folders/1A1vW4A-cLXvr2WdHUdvH7taYa075bNoz" target="_blank" rel="noopener">Creative portfolio <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WORK ===================== -->
+    <section id="work" class="section">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <h2 class="section-title">Selected work</h2>
+        <p class="max-w-sm text-muted">One platform in production, plus two sample builds. SmartPropertyPH is the one I build and grow every day.</p>
+      </div>
+
+      <!-- Featured: SmartPropertyPH, compact case study (tabs swap real screens; phone shows the mobile layout) -->
+      <article class="solid sp-case" data-reveal>
+        <div class="grid gap-10 p-5 sm:p-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-12 lg:p-9">
+
+          <!-- Visual: tabbed browser + phone -->
+          <div class="min-w-0">
+            <div class="sp-tabs" role="tablist" aria-label="SmartPropertyPH screens">
+              <button class="sp-tab" type="button" role="tab" id="spTabHome" aria-selected="true" aria-controls="spFrame" data-tab="home" data-url="smartpropertyph.com">Home</button>
+              <button class="sp-tab" type="button" role="tab" id="spTabListings" aria-selected="false" aria-controls="spFrame" data-tab="listings" data-url="smartpropertyph.com/properties" tabindex="-1">Listings</button>
+              <button class="sp-tab" type="button" role="tab" id="spTabProperty" aria-selected="false" aria-controls="spFrame" data-tab="property" data-url="smartpropertyph.com/properties/diana-house…" tabindex="-1">Property page</button>
+            </div>
+
+            <div class="sp-stage group">
+              <div class="browser">
+                <div class="browser-bar">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="browser-url sp-url">smartpropertyph.com</span>
+                  <span class="hidden items-center gap-1.5 font-mono text-[11px] text-muted sm:flex"><span class="status-dot"></span>Live</span>
+                </div>
+                <div id="spFrame" class="sp-frame pan relative aspect-[16/10] overflow-hidden" data-pan="hover" data-tab="home" role="tabpanel" aria-labelledby="spTabHome">
+                  <img src="/assets/smartpropertyph-full.webp" alt="SmartPropertyPH home page: property search and featured listings" width="1000" height="2917" loading="lazy" class="pan-img" data-screen="home">
+                  <img src="/assets/sp-listings.webp" alt="SmartPropertyPH listings: verified properties with Book Tripping and Reserve Now" width="1200" height="750" loading="lazy" class="sp-shot" data-screen="listings">
+                  <img src="/assets/sp-property.webp" alt="SmartPropertyPH property page: price, specifications and photo gallery" width="1200" height="750" loading="lazy" class="sp-shot" data-screen="property">
+                </div>
+              </div>
+              <figure class="sp-phone" aria-hidden="true">
+                <img src="/assets/sp-mobile.webp" alt="" width="360" height="779" loading="lazy">
+              </figure>
+            </div>
+          </div>
+
+          <!-- Story -->
+          <div class="min-w-0">
+            <p class="label flex items-center gap-2"><span class="status-dot"></span>Featured project · Live since September 2026</p>
+            <h3 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">SmartPropertyPH</h3>
+            <p class="mt-3 text-muted">A custom-built real-estate platform for verified houses, condos and lots across Cavite, Metro Manila and Laguna, with an AI chatbot built in.</p>
+
+            <ul class="mt-6 grid gap-4">
+              <li class="sp-point">
+                <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5 14.3 9.7 22.5 12l-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z" fill="currentColor"/></svg></span>
+                <div><p class="font-medium">AI chatbot</p><p class="text-sm text-muted">Answers buyers' property questions right on the site.</p></div>
+              </li>
+              <li class="sp-point">
+                <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 14.5l2.2 2.2 4.8-4.7"/></svg></span>
+                <div><p class="font-medium">Reservations and site visits</p><p class="text-sm text-muted">Visitors reserve a unit or book a tripping online, so browsing turns into leads.</p></div>
+              </li>
+              <li class="sp-point">
+                <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></svg></span>
+                <div><p class="font-medium">Fast pages, found in search</p><p class="text-sm text-muted">Lazy-loaded listing photos, technical SEO and speed audits, tracked in Search Console.</p></div>
+              </li>
+            </ul>
+
+            <div class="mt-6 flex flex-wrap gap-1.5">
+              <span class="chip"><i class="ico" style="--i:url(/assets/icons/php.svg)"></i>PHP</span>
+              <span class="chip"><i class="ico" style="--i:url(/assets/icons/javascript.svg)"></i>JavaScript</span>
+              <span class="chip"><i class="ico" style="--i:url(/assets/icons/mysql.svg)"></i>SQL</span>
+              <span class="chip"><i class="ico" style="--i:url(/assets/icons/sparkle.svg)"></i>AI chatbot</span>
+              <span class="chip"><i class="ico" style="--i:url(/assets/icons/lock.svg)"></i>Domain &amp; SSL</span>
+            </div>
+            <p class="mt-4 text-sm text-muted">Full-stack development, marketing &amp; SEO</p>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a class="btn-ink" href="https://smartpropertyph.com/" target="_blank" rel="noopener">Visit smartpropertyph.com <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- More projects -->
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <article class="solid group flex flex-col overflow-hidden" data-reveal>
+          <a href="https://lingap-animal-bite-center.netlify.app/" target="_blank" rel="noopener" class="block p-3" tabindex="-1" aria-hidden="true">
+            <div class="browser">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">lingap-animal-bite-center.netlify.app</span></div>
+              <div class="pan relative aspect-[16/10] overflow-hidden" data-pan="hover">
+                <img src="assets/lingap-full.webp" alt="Lingap Animal Bite Center sample site, full page" width="1000" height="2917" loading="lazy" class="pan-img">
+              </div>
+            </div>
+          </a>
+          <div class="flex flex-1 flex-col p-6 pt-3">
+            <p class="label">Sample build · Clinic website</p>
+            <h3 class="mt-1.5 text-xl font-semibold tracking-tight">Lingap Animal Bite Center</h3>
+            <p class="mt-2 text-sm text-muted">An anti-rabies and wound-care clinic site that puts first aid first: what to do in the first hour, how exposure is assessed, a four-visit vaccine schedule and walk-in or reserved visits.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Clinic schema</span><span class="chip">Netlify</span></div>
+            <a class="btn-ghost btn-sm mt-6 self-start" href="https://lingap-animal-bite-center.netlify.app/" target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="solid group flex flex-col overflow-hidden" data-reveal>
+          <a href="https://professional-plumbers-denver.netlify.app/" target="_blank" rel="noopener" class="block p-3" tabindex="-1" aria-hidden="true">
+            <div class="browser">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">professional-plumbers-denver.netlify.app</span></div>
+              <div class="pan relative aspect-[16/10] overflow-hidden" data-pan="hover">
+                <img src="assets/plumbers-denver-full.webp" alt="Professional Plumbers Denver sample site, full page" width="1000" height="2917" loading="lazy" class="pan-img">
+              </div>
+            </div>
+          </a>
+          <div class="flex flex-1 flex-col p-6 pt-3">
+            <p class="label">Sample build · Local service business</p>
+            <h3 class="mt-1.5 text-xl font-semibold tracking-tight">Professional Plumbers Denver</h3>
+            <p class="mt-2 text-sm text-muted">A 24/7 plumbing, HVAC and electrical site for the Denver metro, built to turn visits into calls: emergency line up top, clear services, reviews and a 21-city service area.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Local SEO schema</span><span class="chip">Netlify</span></div>
+            <a class="btn-ghost btn-sm mt-6 self-start" href="https://professional-plumbers-denver.netlify.app/" target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== SOCIAL & CONTENT ===================== -->
+    <section id="content" class="section">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <h2 class="section-title">Social &amp; content</h2>
+        <p class="max-w-md text-muted">I run business accounts end to end: creating the content, publishing it, then answering inquiries and following up until leads close.</p>
+      </div>
+
+      <!-- Accounts I manage (all businesses) + how I run them -->
+      <div class="glass grid gap-8 p-6 sm:p-8" data-reveal>
+        <div>
+          <p class="label">Accounts I manage</p>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight">Real estate, retail and business services</h3>
+          <p class="mt-3 max-w-2xl text-muted">Content, publishing, inquiries and follow-up through to closing, for three kinds of business:</p>
+
+          <div class="mt-6 grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div class="py-4 md:px-5 md:first:pl-0 md:last:pr-0">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <p class="font-semibold">Real estate marketing</p>
+                <p class="label">Property promotion</p>
+              </div>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <a class="btn-ghost btn-sm" href="https://www.facebook.com/SmartCondoCavite" target="_blank" rel="noopener"><i class="ico" style="--i:url(/assets/icons/facebook.svg)"></i>SmartCondoCavite</a>
+                <a class="btn-ghost btn-sm" href="https://www.tiktok.com/@smartmsomarketing" target="_blank" rel="noopener"><i class="ico" style="--i:url(/assets/icons/tiktok.svg)"></i>@smartmsomarketing</a>
+                <a class="btn-ghost btn-sm" href="https://www.tiktok.com/@smart.house.investments" target="_blank" rel="noopener"><i class="ico" style="--i:url(/assets/icons/tiktok.svg)"></i>@smart.house.investments</a>
+              </div>
+            </div>
+            <div class="py-4 md:px-5 md:first:pl-0 md:last:pr-0">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <p class="font-semibold">Punk Archives</p>
+                <p class="label">Thrift retail</p>
+              </div>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <a class="btn-ghost btn-sm" href="https://www.instagram.com/punk_archives/" target="_blank" rel="noopener"><i class="ico" style="--i:url(/assets/icons/instagram.svg)"></i>@punk_archives</a>
+                <a class="btn-ghost btn-sm" href="https://www.facebook.com/share/1MHw6T5G6L/" target="_blank" rel="noopener"><i class="ico" style="--i:url(/assets/icons/facebook.svg)"></i>Punk Archives</a>
+                <a class="btn-ghost btn-sm" href="https://www.tiktok.com/@punk.archives0" target="_blank" rel="noopener"><i class="ico" style="--i:url(/assets/icons/tiktok.svg)"></i>@punk.archives0</a>
+              </div>
+            </div>
+            <div class="py-4 md:px-5 md:first:pl-0 md:last:pr-0">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <p class="font-semibold">MSO Tech and Power Solutions</p>
+                <p class="label">Business services</p>
+              </div>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <a class="btn-ghost btn-sm" href="https://www.facebook.com/MSOTechAndPowerSolutions" target="_blank" rel="noopener"><i class="ico" style="--i:url(/assets/icons/facebook.svg)"></i>MSO Tech and Power Solutions</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="How I run an account">
+          <li class="flow-step">
+            <p class="label">Create</p>
+            <p class="mt-1.5 text-sm">Shoot and edit short-form video in CapCut, and design posts and thumbnails in Canva.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">CapCut</span><span class="chip">Canva</span></div>
+          </li>
+          <li class="flow-step">
+            <p class="label">Publish</p>
+            <p class="mt-1.5 text-sm">Adapt each piece per platform and keep a consistent posting schedule.</p>
+            <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip"><i class="ico" style="--i:url(/assets/icons/buffer.svg)"></i>Buffer</span><span class="chip"><i class="ico" style="--i:url(/assets/icons/meta.svg)"></i>Meta Business Suite</span><span class="chip"><i class="ico" style="--i:url(/assets/icons/tiktok.svg)"></i>TikTok Studio</span></div>
+          </li>
+          <li class="flow-step">
+            <p class="label">Engage</p>
+            <p class="mt-1.5 text-sm">Reply to comments and messages, and answer product and property questions clearly.</p>
+          </li>
+          <li class="flow-step">
+            <p class="label">Convert</p>
+            <p class="mt-1.5 text-sm">Follow up with interested buyers and support them through to the sale or closing.</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Short-form video: looping strip; hover plays a silent preview, click opens the full video with sound -->
+      <div class="reel-wrap mt-10" data-reveal>
+        <div class="mb-4 flex items-end justify-between gap-4">
+          <div>
+            <p class="label">Short-form video · Real estate</p>
+            <h3 class="mt-1 text-xl font-semibold tracking-tight">Property walkthroughs and promos</h3>
+          </div>
+          <div class="flex gap-2">
+            <button class="icon-btn border border-line reel-prev" type="button" aria-label="Previous videos"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="icon-btn border border-line reel-next" type="button" aria-label="More videos"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <ul class="reels" aria-label="Short-form videos">
+          <li class="reel">
+            <button class="reel-card" type="button" data-video="/assets/social/preselling-promo.mp4" aria-label="Play video: Preselling studio unit and car promo">
+              <img src="/assets/social/preselling-promo-poster.webp" alt="" width="540" height="960" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/social/preselling-promo-preview.mp4"></video>
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="mt-2.5 text-sm font-medium">Preselling studio + car promo</p>
+            <p class="text-xs text-muted">Studio unit feature</p>
+          </li>
+          <li class="reel">
+            <button class="reel-card" type="button" data-video="/assets/social/lancaster-lifestyle.mp4" aria-label="Play video: Life at One Lancaster Park">
+              <img src="/assets/social/lancaster-lifestyle-poster.webp" alt="" width="540" height="960" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/social/lancaster-lifestyle-preview.mp4"></video>
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="mt-2.5 text-sm font-medium">Life at One Lancaster Park</p>
+            <p class="text-xs text-muted">Lifestyle and amenities tour</p>
+          </li>
+          <li class="reel">
+            <button class="reel-card" type="button" data-video="/assets/social/versailles-violeta.mp4" aria-label="Play video: Violeta luxury house and lot, Versailles Alabang">
+              <img src="/assets/social/versailles-violeta-poster.webp" alt="" width="540" height="960" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/social/versailles-violeta-preview.mp4"></video>
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="mt-2.5 text-sm font-medium">Violeta luxury house and lot</p>
+            <p class="text-xs text-muted">Versailles Alabang, Las Piñas</p>
+          </li>
+          <li class="reel">
+            <button class="reel-card" type="button" data-video="/assets/social/versailles-eloise.mp4" aria-label="Play video: Eloise house and lot tour, Versailles Alabang">
+              <img src="/assets/social/versailles-eloise-poster.webp" alt="" width="540" height="960" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/social/versailles-eloise-preview.mp4"></video>
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="mt-2.5 text-sm font-medium">Eloise house and lot tour</p>
+            <p class="text-xs text-muted">Versailles Alabang, Las Piñas</p>
+          </li>
+          <li class="reel">
+            <button class="reel-card" type="button" data-video="/assets/social/newtowne-1br.mp4" aria-label="Play video: 1-bedroom condo near De La Salle, NewTowne Dasmariñas">
+              <img src="/assets/social/newtowne-1br-poster.webp" alt="" width="540" height="960" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/social/newtowne-1br-preview.mp4"></video>
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="mt-2.5 text-sm font-medium">1-bedroom condo near De La Salle</p>
+            <p class="text-xs text-muted">NewTowne, Dasmariñas</p>
+          </li>
+          <li class="reel">
+            <button class="reel-card" type="button" data-video="/assets/social/lancaster-upsize.mp4" aria-label="Play video: Upsize promo, One Lancaster Park">
+              <img src="/assets/social/lancaster-upsize-poster.webp" alt="" width="540" height="960" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/social/lancaster-upsize-preview.mp4"></video>
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="mt-2.5 text-sm font-medium">Upsize promo: +17 sqm</p>
+            <p class="text-xs text-muted">One Lancaster Park</p>
+          </li>
+          <li class="reel">
+            <button class="reel-card" type="button" data-video="/assets/social/newtowne-studio.mp4" aria-label="Play video: How much is a studio dorm, NewTowne Dasmariñas">
+              <img src="/assets/social/newtowne-studio-poster.webp" alt="" width="540" height="960" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/social/newtowne-studio-preview.mp4"></video>
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="mt-2.5 text-sm font-medium">How much is a studio dorm?</p>
+            <p class="text-xs text-muted">NewTowne, Dasmariñas</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Punk Archives graphics carousel: scroll-snap + scroll-driven coverflow + View Transitions + autoplay (main.js) -->
+      <div class="pa-wrap mt-12" data-reveal>
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="label">Graphics · Punk Archives</p>
+            <h3 class="mt-1 text-xl font-semibold tracking-tight">Product posts, promos and stories</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="icon-btn border border-line pa-toggle" type="button" aria-controls="paTrack" aria-label="Pause autoplay"><svg class="pa-ico-pause size-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg><svg class="pa-ico-play size-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+            <p class="font-mono text-xs text-muted tabular-nums" aria-live="off"><span class="pa-current">1</span> / 15</p>
+            <button class="icon-btn border border-line pa-prev" type="button" aria-controls="paTrack" aria-label="Previous graphic"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="icon-btn border border-line pa-next" type="button" aria-controls="paTrack" aria-label="Next graphic"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="pa-carousel">
+          <ul id="paTrack" class="pa-track" tabindex="0" aria-roledescription="carousel" aria-label="Punk Archives graphics. Use arrow keys to browse.">
+            <li class="pa-slide" aria-roledescription="slide" aria-label="1 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-jackets-sale.webp" aria-label="View full size: Punk Archives jacket sale post"><img src="/assets/social/punk-jackets-sale-thumb.webp" alt="Punk Archives jacket sale post" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="2 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-jack-tee.webp" aria-label="View full size: Jack Skellington tee, ₱200 new arrival post"><img src="/assets/social/punk-jack-tee-thumb.webp" alt="Jack Skellington tee, ₱200 new arrival post" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="3 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-nirvana-tee.webp" aria-label="View full size: Nirvana band tee product post"><img src="/assets/social/punk-nirvana-tee-thumb.webp" alt="Nirvana band tee product post" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="4 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-logo-coming-soon.webp" aria-label="View full size: Punk Archives logo, coming soon teaser"><img src="/assets/social/punk-logo-coming-soon-thumb.webp" alt="Punk Archives logo, coming soon teaser" width="640" height="640" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="5 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-monster-hoodie.webp" aria-label="View full size: Monster hoodie, ₱350 new arrival post"><img src="/assets/social/punk-monster-hoodie-thumb.webp" alt="Monster hoodie, ₱350 new arrival post" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="6 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-promo-freebie.webp" aria-label="View full size: Promo: get a freebie, coming soon"><img src="/assets/social/punk-promo-freebie-thumb.webp" alt="Promo: get a freebie, coming soon" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="7 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-denim-pants.webp" aria-label="View full size: Deluxe new denim pants, ₱100 to ₱350"><img src="/assets/social/punk-denim-pants-thumb.webp" alt="Deluxe new denim pants, ₱100 to ₱350" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="8 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-returning-discount.webp" aria-label="View full size: Returning customer discount, Instagram story"><img src="/assets/social/punk-returning-discount-thumb.webp" alt="Returning customer discount, Instagram story" width="640" height="1138" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="9 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-tees-coming-soon.webp" aria-label="View full size: Band and graphic tees, coming soon teaser"><img src="/assets/social/punk-tees-coming-soon-thumb.webp" alt="Band and graphic tees, coming soon teaser" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="10 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-graphic-tees.webp" aria-label="View full size: Deluxe new graphic tees poster"><img src="/assets/social/punk-graphic-tees-thumb.webp" alt="Deluxe new graphic tees poster" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="11 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-ukay-discount.webp" aria-label="View full size: New discounted ukay for men and women, available now"><img src="/assets/social/punk-ukay-discount-thumb.webp" alt="New discounted ukay for men and women, available now" width="640" height="640" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="12 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-new-arrivals.webp" aria-label="View full size: New arrivals, thrifted clothes post"><img src="/assets/social/punk-new-arrivals-thumb.webp" alt="New arrivals, thrifted clothes post" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="13 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-hats.webp" aria-label="View full size: Hats, available now"><img src="/assets/social/punk-hats-thumb.webp" alt="Hats, available now" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="14 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-coming-soon.webp" aria-label="View full size: New arrivals coming soon: tees, jackets, long sleeves, denim"><img src="/assets/social/punk-coming-soon-thumb.webp" alt="New arrivals coming soon: tees, jackets, long sleeves, denim" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+            <li class="pa-slide" aria-roledescription="slide" aria-label="15 of 15">
+              <button class="pa-card" type="button" data-img="/assets/social/punk-graphic-tee.webp" aria-label="View full size: Graphic tee product post"><img src="/assets/social/punk-graphic-tee-thumb.webp" alt="Graphic tee product post" width="640" height="752" loading="lazy" draggable="false"></button>
+            </li>
+          </ul>
+        </div>
+        <div class="pa-dots" aria-label="Choose a graphic"></div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6" data-reveal>
+        <p class="text-sm text-muted">More work, including graphic design and short-form content for other businesses, is in my full creative portfolio.</p>
+        <a class="btn-ink" href="https://drive.google.com/drive/folders/1A1vW4A-cLXvr2WdHUdvH7taYa075bNoz" target="_blank" rel="noopener">View creative portfolio <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section">
+      <div class="grid gap-4 md:grid-cols-5">
+        <figure class="glass portrait relative overflow-hidden md:col-span-2" data-reveal>
+          <img src="assets/alexis-portrait.webp" alt="Portrait of Alexis Clevin Maleniza in a dark suit and tie" width="800" height="1000" loading="lazy"
+               class="block h-full max-h-[34rem] w-full object-cover object-top">
+          <figcaption class="glass absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm">
+            <span class="font-medium">Alexis Clevin M. Maleniza</span>
+            <span class="flex items-center gap-2 text-muted"><span class="status-dot"></span>Cavite, PH</span>
+          </figcaption>
+        </figure>
+
+        <div class="solid flex flex-col justify-between gap-8 p-6 sm:p-8 md:col-span-3" data-reveal>
+          <div>
+            <h2 class="section-title">About</h2>
+            <p class="mt-5 max-w-prose text-lg leading-relaxed">
+              I'm Alexis, a full-stack web and app developer from Dasmariñas, Cavite. At JAS Realty I build and maintain SmartPropertyPH, a live real-estate listing platform, and I also run the social channels that bring people to it. That mix means I think about both halves of a website: how it's built, and how people find it.
+            </p>
+            <p class="mt-4 max-w-prose leading-relaxed text-muted">
+              Outside SmartPropertyPH I design sample sites for other industries, like an animal bite clinic and a Denver plumbing company, to sharpen how I write, lay out and structure pages for search. On the app side I work in React, React Native and Flutter, and I'm studying Information Systems at Kolehiyo ng Lungsod ng Dasmariñas.
+            </p>
+            <a href="assets/Alexis-Maleniza-Resume.pdf" class="btn-ghost mt-6" download>Download resume <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="grid gap-3 text-sm sm:grid-cols-3">
+            <li class="border-t border-line pt-3"><span class="label block">Web</span>PHP, JavaScript, SQL</li>
+            <li class="border-t border-line pt-3"><span class="label block">Apps</span>React, React Native, Flutter</li>
+            <li class="border-t border-line pt-3"><span class="label block">Growth</span>SEO, analytics, content</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience" class="section">
+      <h2 class="section-title mb-8" data-reveal>Experience</h2>
+
+      <div class="solid divide-y divide-line" data-reveal>
+        <article class="grid gap-4 p-6 sm:grid-cols-[11rem_1fr] sm:gap-8 sm:p-8">
+          <p class="font-mono text-sm text-muted">2024 to present</p>
+          <div>
+            <h3 class="text-xl font-semibold tracking-tight">JAS Realty</h3>
+            <p class="text-muted">Part-Time Full-Stack Web Developer &amp; Digital Marketing Specialist</p>
+            <ul class="xp-list mt-5 grid gap-2.5 text-[15px] leading-relaxed">
+              <li>Develop and maintain front-end and back-end functionality for SmartPropertyPH, a live real-estate listing and lead-generation platform.</li>
+              <li>Implement website features using PHP and JavaScript, and support domain integration and SSL configuration through Namecheap.</li>
+              <li>Improve search visibility and site performance through technical SEO, on-page optimization, speed audits, and Google Search Console and Analytics monitoring.</li>
+              <li>Manage digital content across Facebook, Instagram, TikTok and YouTube, including planning, publishing and platform management.</li>
+              <li>Create visual and short-form promotional content in Canva and CapCut for real-estate campaigns.</li>
+              <li>Assist with lead generation and customer inquiries, supporting prospective clients with property information and initial discussions.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="grid gap-4 p-6 sm:grid-cols-[11rem_1fr] sm:gap-8 sm:p-8">
+          <p class="font-mono text-sm text-muted">Education</p>
+          <div>
+            <h3 class="text-xl font-semibold tracking-tight">Kolehiyo ng Lungsod ng Dasmariñas</h3>
+            <p class="text-muted">Bachelor of Science in Information Systems · Undergraduate</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="section">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <h2 class="section-title">Skills &amp; tools</h2>
+        <p class="max-w-sm text-muted">What I use day to day, grouped by the job it does.</p>
+      </div>
+
+      <div class="grid grid-flow-row-dense gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+        <!-- Featured skill -->
+        <div data-reveal class="glass tile flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 md:col-span-2 lg:col-span-3">
+          <div class="flex gap-4">
+            <span class="grid size-11 flex-none place-items-center rounded-full bg-ink text-canvas" aria-hidden="true">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4M12 16h7"/></svg>
+            </span>
+            <div class="max-w-xl">
+              <p class="label">AI-assisted development · Proficient</p>
+              <h3 class="mt-1 text-xl font-semibold tracking-tight">Claude Code is part of how I build</h3>
+              <p class="mt-2 text-sm text-muted">I use Claude Code every day to plan features, write and refactor code, track down bugs and ship faster, from the terminal and inside VS Code.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 sm:max-w-xs sm:justify-end"><span class="chip chip-ink">Claude Code</span><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Prompting</span><span class="chip">AI debugging</span></div>
+        </div>
+        <div class="glass p-6" data-reveal>
+          <h3 class="font-semibold">Web &amp; app development</h3>
+          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">React</span><span class="chip">React Native</span><span class="chip">Flutter</span></div>
+        </div>
+        <div class="glass p-6" data-reveal>
+          <h3 class="font-semibold">Databases &amp; real-time</h3>
+          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">NoSQL</span><span class="chip">Redis</span><span class="chip">Socket.IO</span></div>
+        </div>
+        <div class="glass p-6 md:col-span-2" data-reveal>
+          <h3 class="font-semibold">Social media &amp; marketing</h3>
+          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">Social media management</span><span class="chip">Content creation</span><span class="chip">Real-estate marketing</span><span class="chip">Lead generation</span><span class="chip">SEO</span><span class="chip">Google Search Console</span><span class="chip">Google Analytics</span></div>
+        </div>
+        <div class="glass p-6" data-reveal>
+          <h3 class="font-semibold">Development &amp; deployment</h3>
+          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Figma</span><span class="chip">Namecheap</span><span class="chip">Domain &amp; SSL</span></div>
+        </div>
+        <div class="glass p-6" data-reveal>
+          <h3 class="font-semibold">Creative &amp; AI tools</h3>
+          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Buffer</span><span class="chip">Meta Business Suite</span><span class="chip">TikTok Studio</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section">
+      <div class="glass grid gap-10 p-6 sm:p-10 lg:grid-cols-2" data-reveal>
+        <div class="flex flex-col justify-between gap-8">
+          <div>
+            <h2 class="section-title">Let's build something useful.</h2>
+            <p class="mt-4 max-w-md text-muted">Hiring a full-stack developer, or need a website that people can actually find? Send me a message.</p>
+          </div>
+          <div class="grid gap-3 text-sm">
+            <p><span class="label block">Email</span><a class="text-base underline decoration-line underline-offset-4 hover:decoration-ink" href="mailto:acmaleniza@kld.edu.ph">acmaleniza@kld.edu.ph</a></p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <a class="btn-ghost btn-sm" href="https://www.linkedin.com/in/alexis-clevin-maleniza-649275451/" target="_blank" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a class="btn-ghost btn-sm" href="https://github.com/clevinmal" target="_blank" rel="me noopener">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="btn-ghost btn-sm" href="https://www.credly.com/users/alexis-clevin-maleniza" target="_blank" rel="me noopener">Credly <span aria-hidden="true">↗</span></a>
+              <a class="btn-ghost btn-sm" href="https://drive.google.com/drive/folders/1A1vW4A-cLXvr2WdHUdvH7taYa075bNoz" target="_blank" rel="noopener">Creative portfolio <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Netlify Forms: detected at deploy time via data-netlify -->
+        <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="grid gap-4">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="grid gap-1.5 text-sm"><span>Name</span><input class="field" id="name" name="name" autocomplete="name" required></label>
+            <label class="grid gap-1.5 text-sm"><span>Email</span><input class="field" id="email" name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label class="grid gap-1.5 text-sm"><span>Message</span><textarea class="field min-h-36 max-h-96 resize-y field-sizing-content" id="message" name="message" required placeholder="What are you working on?"></textarea></label>
+          <div class="flex flex-wrap items-center gap-4">
+            <button class="btn-ink" type="submit">Send message</button>
+            <p id="formStatus" class="text-sm text-muted" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto mt-20 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-line px-4 py-8 text-sm text-muted sm:px-6">
+    <p>© <span id="year"></span> Alexis Clevin M. Maleniza</p>
+    <p>Built with HTML, Tailwind CSS &amp; JavaScript. Hosted on Netlify.</p>
+    <a href="#top" class="hover:text-ink">Back to top ↑</a>
+  </footer>
+  <!-- Media viewer for the Social & content section -->
+  <dialog id="lightbox" class="lightbox" aria-label="Media viewer">
+    <button class="lightbox-close" type="button" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lightbox-body"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+public/css/styles.css
+.netlify/
+raw/social/
+Creativeportfolio/
+*.mp4.tmp

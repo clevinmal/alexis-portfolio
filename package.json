@@ -1,0 +1,28 @@
+{
+  "name": "alexis-maleniza-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portfolio site for Alexis Clevin M. Maleniza",
+  "scripts": {
+    "dev": "concurrently -k -n css,web -c gray,blue \"npm:watch:css\" \"npm:serve\"",
+    "watch:css": "tailwindcss -i src/input.css -o public/css/styles.css --watch=always",
+    "serve": "live-server public --port=5173 --no-browser --wait=150",
+    "build": "tailwindcss -i src/input.css -o public/css/styles.css --minify",
+    "images": "node scripts/optimize-images.mjs",
+    "resume": "node scripts/build-resume.mjs",
+    "icons": "node scripts/copy-icons.mjs",
+    "shots": "node scripts/capture-shots.mjs",
+    "social": "node scripts/build-social.mjs",
+    "shots:sp": "node scripts/capture-smartproperty.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.0.7",
+    "ffmpeg-static": "^5.3.0",
+    "live-server": "^1.2.2",
+    "puppeteer-core": "^25.19.0",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.39.0",
+    "tailwindcss": "^4.3.5"
+  }
+}
