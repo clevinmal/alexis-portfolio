@@ -466,7 +466,7 @@
       </div>
 
       <!-- Accounts I manage (all businesses) + how I run them -->
-      <div class="glass grid gap-8 p-6 sm:p-8" data-reveal>
+      <div id="accounts" class="glass grid gap-8 p-6 sm:p-8" data-reveal>
         <div>
           <p class="label">Accounts I manage</p>
           <h3 class="mt-2 text-2xl font-semibold tracking-tight">Real estate, retail and business services</h3>
@@ -530,7 +530,7 @@
       </div>
 
       <!-- Short-form video: looping strip; hover plays a silent preview, click opens the full video with sound -->
-      <div class="reel-wrap mt-10" data-reveal>
+      <div id="reels" class="reel-wrap mt-10" data-reveal>
         <div class="mb-4 flex items-end justify-between gap-4">
           <div>
             <p class="label">Short-form video · Real estate</p>
@@ -609,7 +609,7 @@
       </div>
 
       <!-- Punk Archives graphics carousel: scroll-snap + scroll-driven coverflow + View Transitions + autoplay (main.js) -->
-      <div class="pa-wrap mt-12" data-reveal>
+      <div id="graphics" class="pa-wrap mt-12" data-reveal>
         <div class="mb-4 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p class="label">Graphics · Punk Archives</p>
@@ -788,48 +788,115 @@
       </div>
     </section>
 
-    <!-- ===================== SKILLS ===================== -->
+    <!-- ===================== SKILLS / CAPABILITIES (tabbed bento) ===================== -->
     <section id="skills" class="section">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4" data-reveal>
-        <h2 class="section-title">Skills &amp; tools</h2>
-        <p class="max-w-sm text-muted">What I use day to day, grouped by the job it does.</p>
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <div>
+          <p class="label">Skills</p>
+          <h2 class="section-title mt-2">Capabilities</h2>
+          <p class="mt-3 max-w-md text-muted">What I can do, with proof. Pick the side you're hiring for.</p>
+        </div>
+        <div class="sp-tabs cap-tabs" role="tablist" aria-label="Capability groups">
+          <button class="sp-tab" type="button" role="tab" id="capTabBuild" aria-selected="true" aria-controls="capPanel" data-tab="build">Build <span class="cap-tab-sub">· Web, mobile &amp; AI</span></button>
+          <button class="sp-tab" type="button" role="tab" id="capTabGrow" aria-selected="false" aria-controls="capPanel" data-tab="grow" tabindex="-1">Grow <span class="cap-tab-sub">· Content &amp; sales</span></button>
+        </div>
       </div>
 
-      <div class="grid grid-flow-row-dense gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-        <!-- Featured skill -->
-        <div data-reveal class="glass tile flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 md:col-span-2 lg:col-span-3">
-          <div class="flex gap-4">
-            <span class="grid size-11 flex-none place-items-center rounded-full bg-ink text-canvas" aria-hidden="true">
-              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4M12 16h7"/></svg>
-            </span>
-            <div class="max-w-xl">
-              <p class="label">AI-assisted development · Proficient</p>
-              <h3 class="mt-1 text-xl font-semibold tracking-tight">Claude Code is part of how I build</h3>
-              <p class="mt-2 text-sm text-muted">I use Claude Code every day to plan features, write and refactor code, track down bugs and ship faster, from the terminal and inside VS Code.</p>
-            </div>
+      <div id="capPanel" class="cap-grid" role="tabpanel" aria-labelledby="capTabBuild" data-reveal>
+        <article class="cap glass cap-feature" data-track="build" style="view-transition-name:cap-1">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">Full-stack web apps</h4>
+            <span class="cap-logos" aria-hidden="true"><i class="ico" style="--i:url(/assets/icons/react.svg)"></i><i class="ico" style="--i:url(/assets/icons/nodedotjs.svg)"></i><i class="ico" style="--i:url(/assets/icons/php.svg)"></i><i class="ico" style="--i:url(/assets/icons/javascript.svg)"></i></span>
           </div>
-          <div class="flex flex-wrap gap-1.5 sm:max-w-xs sm:justify-end"><span class="chip chip-ink">Claude Code</span><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Prompting</span><span class="chip">AI debugging</span></div>
-        </div>
-        <div class="glass p-6" data-reveal>
-          <h3 class="font-semibold">Web &amp; app development</h3>
-          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">React</span><span class="chip">React Native</span><span class="chip">Flutter</span></div>
-        </div>
-        <div class="glass p-6" data-reveal>
-          <h3 class="font-semibold">Databases &amp; real-time</h3>
-          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">NoSQL</span><span class="chip">Redis</span><span class="chip">Socket.IO</span></div>
-        </div>
-        <div class="glass p-6 md:col-span-2" data-reveal>
-          <h3 class="font-semibold">Social media &amp; marketing</h3>
-          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">Social media management</span><span class="chip">Content creation</span><span class="chip">Real-estate marketing</span><span class="chip">Lead generation</span><span class="chip">SEO</span><span class="chip">Google Search Console</span><span class="chip">Google Analytics</span></div>
-        </div>
-        <div class="glass p-6" data-reveal>
-          <h3 class="font-semibold">Development &amp; deployment</h3>
-          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Figma</span><span class="chip">Namecheap</span><span class="chip">Domain &amp; SSL</span></div>
-        </div>
-        <div class="glass p-6" data-reveal>
-          <h3 class="font-semibold">Creative &amp; AI tools</h3>
-          <div class="mt-4 flex flex-wrap gap-1.5"><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Buffer</span><span class="chip">Meta Business Suite</span><span class="chip">TikTok Studio</span></div>
-        </div>
+          <p class="mt-1.5 text-sm text-muted">Interfaces, APIs and databases, built and shipped end to end.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">Tailwind CSS</span></div>
+          <a class="cap-proof" href="#work">Proof: SmartPropertyPH <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cap glass" data-track="build" style="view-transition-name:cap-2">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">AI integration</h4>
+            <span class="cap-logos" aria-hidden="true"><i class="ico" style="--i:url(/assets/icons/claude.svg)"></i><i class="ico" style="--i:url(/assets/icons/python.svg)"></i><i class="ico" style="--i:url(/assets/icons/sparkle.svg)"></i></span>
+          </div>
+          <p class="mt-1.5 text-sm text-muted">An AI chatbot live on SmartPropertyPH, Claude Code for building, and AI tools for content.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">Claude Code</span><span class="chip">Python</span><span class="chip">AI chatbots</span><span class="chip">ChatGPT</span></div>
+          <a class="cap-proof" href="#work">Proof: SmartPropertyPH chatbot <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cap glass" data-track="build" style="view-transition-name:cap-3">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">Mobile apps</h4>
+            <span class="cap-logos" aria-hidden="true"><i class="ico" style="--i:url(/assets/icons/react.svg)"></i><i class="ico" style="--i:url(/assets/icons/flutter.svg)"></i></span>
+          </div>
+          <p class="mt-1.5 text-sm text-muted">Cross-platform iOS and Android apps from a single codebase.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">React Native</span><span class="chip">Flutter</span></div>
+        </article>
+        <article class="cap glass" data-track="build" style="view-transition-name:cap-4">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">Data and real-time</h4>
+            <span class="cap-logos" aria-hidden="true"><i class="ico" style="--i:url(/assets/icons/mysql.svg)"></i><i class="ico" style="--i:url(/assets/icons/postgresql.svg)"></i><i class="ico" style="--i:url(/assets/icons/redis.svg)"></i><i class="ico" style="--i:url(/assets/icons/socketdotio.svg)"></i></span>
+          </div>
+          <p class="mt-1.5 text-sm text-muted">Relational and NoSQL data, caching and live updates.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">NoSQL</span><span class="chip">Socket.IO</span></div>
+          <a class="cap-proof" href="#work">Proof: SmartPropertyPH listings <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cap glass" data-track="build" style="view-transition-name:cap-5">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">Ship and deploy</h4>
+            <span class="cap-logos" aria-hidden="true"><i class="ico" style="--i:url(/assets/icons/github.svg)"></i><i class="ico" style="--i:url(/assets/icons/netlify.svg)"></i><i class="ico" style="--i:url(/assets/icons/lock.svg)"></i></span>
+          </div>
+          <p class="mt-1.5 text-sm text-muted">Version control, hosting, domains and SSL, from local to live.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">Git &amp; GitHub</span><span class="chip">Netlify</span><span class="chip">Namecheap DNS &amp; SSL</span><span class="chip">VS Code</span><span class="chip">Figma</span></div>
+          <a class="cap-proof" href="#work">Proof: Live sites <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cap glass cap-feature" data-track="grow" hidden style="view-transition-name:cap-6">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">Social media management</h4>
+            <span class="cap-logos" aria-hidden="true"><i class="ico" style="--i:url(/assets/icons/facebook.svg)"></i><i class="ico" style="--i:url(/assets/icons/instagram.svg)"></i><i class="ico" style="--i:url(/assets/icons/tiktok.svg)"></i><i class="ico" style="--i:url(/assets/icons/youtube.svg)"></i></span>
+          </div>
+          <p class="mt-1.5 text-sm text-muted">End-to-end accounts for real estate, a thrift brand and a tech services business, from content to closed leads.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">Meta Business Suite</span><span class="chip">TikTok Studio</span><span class="chip">Buffer</span><span class="chip">ChatGPT</span><span class="chip">Claude</span></div>
+          <a class="cap-proof" href="#accounts">Proof: Accounts I manage <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cap glass" data-track="grow" hidden style="view-transition-name:cap-7">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">Short-form video</h4>
+            <span class="cap-logos" aria-hidden="true"><i class="ico" style="--i:url(/assets/icons/tiktok.svg)"></i><i class="ico" style="--i:url(/assets/icons/instagram.svg)"></i></span>
+          </div>
+          <p class="mt-1.5 text-sm text-muted">Property walkthroughs and promos, shot and edited for TikTok and Reels.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">CapCut</span><span class="chip">Hooks &amp; captions</span><span class="chip">Editing</span></div>
+          <a class="cap-proof" href="#reels">Proof: Walkthrough reels <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cap glass" data-track="grow" hidden style="view-transition-name:cap-8">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">Brand and graphic design</h4>
+          </div>
+          <p class="mt-1.5 text-sm text-muted">Product posts, promos and thumbnails in a consistent brand voice.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">Canva</span><span class="chip">Figma</span><span class="chip">Thumbnails</span><span class="chip">Stories</span></div>
+          <a class="cap-proof" href="#graphics">Proof: Punk Archives <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cap glass" data-track="grow" hidden style="view-transition-name:cap-9">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">SEO and analytics</h4>
+          </div>
+          <p class="mt-1.5 text-sm text-muted">Technical SEO, on-page fixes and speed audits, measured in Search Console and Analytics.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">Google Search Console</span><span class="chip">Google Analytics</span><span class="chip">Schema markup</span></div>
+          <a class="cap-proof" href="#work">Proof: SmartPropertyPH <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="cap glass" data-track="grow" hidden style="view-transition-name:cap-10">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">Lead conversion</h4>
+          </div>
+          <p class="mt-1.5 text-sm text-muted">Inquiry replies and follow-up that move interested buyers to a sale.</p>
+          <div class="mt-3 flex flex-wrap gap-1.5"><span class="chip">Inquiries</span><span class="chip">Follow-up</span><span class="chip">Closing</span></div>
+          <a class="cap-proof" href="#accounts">Proof: Accounts I manage <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <!-- How I work -->
+      <div class="glass glass-read mt-4 grid gap-5 p-6 sm:grid-cols-2 sm:p-7 lg:grid-cols-4" data-reveal>
+        <div><p class="label">How I work</p><p class="mt-1.5 font-semibold">Problem solver</p><p class="mt-1 text-sm text-muted">I like hard problems and break them into steps I can ship.</p></div>
+        <div><p class="label">&nbsp;</p><p class="mt-1.5 font-semibold">Competitive drive</p><p class="mt-1 text-sm text-muted">I do my best work in fast-moving, competitive teams.</p></div>
+        <div><p class="label">&nbsp;</p><p class="mt-1.5 font-semibold">Clear with clients</p><p class="mt-1 text-sm text-muted">Handling buyer inquiries taught me to explain things simply.</p></div>
+        <div><p class="label">&nbsp;</p><p class="mt-1.5 font-semibold">Ships fast</p><p class="mt-1 text-sm text-muted">Claude Code and a tight workflow keep work moving.</p></div>
       </div>
     </section>
 

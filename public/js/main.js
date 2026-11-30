@@ -354,7 +354,7 @@
   }
 
   /* ---------- SmartPropertyPH case-study tabs ---------- */
-  const spTabs = $$('.sp-tab');
+  const spTabs = $$('.sp-case .sp-tab'); // scoped: other tab groups reuse the .sp-tab style
   const spFrame = $('#spFrame');
   const spUrl = $('.sp-url');
   const selectSpTab = (tab, focus = false) => {
@@ -700,6 +700,37 @@
       aboutPortrait.style.setProperty('--py', '0');
     });
   }
+
+  /* ---------- Capabilities tabs (Build | Grow) ---------- */
+  const capTabs = $$('.cap-tabs [role="tab"]');
+  const capCards = $$('.cap');
+  const capPanel = $('#capPanel');
+  const showCapGroup = (tab, focus = false) => {
+    const group = tab.dataset.tab;
+    capCards.forEach((c) => { c.hidden = c.dataset.track !== group; });
+    capTabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    capPanel?.setAttribute('aria-labelledby', tab.id);
+    if (capPanel) capPanel.scrollLeft = 0; // phone swipe strip starts at the first card
+    if (focus) tab.focus();
+  };
+  const switchCapGroup = (tab, focus) => {
+    if (tab.getAttribute('aria-selected') === 'true') return;
+    if (document.startViewTransition && !reduceMotion) document.startViewTransition(() => showCapGroup(tab, focus));
+    else showCapGroup(tab, focus);
+  };
+  capTabs.forEach((t, k) => {
+    t.addEventListener('click', () => switchCapGroup(t));
+    t.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      switchCapGroup(capTabs[(k + d + capTabs.length) % capTabs.length], true);
+    });
+  });
 
   /* ---------- Footer year ---------- */
   const year = $('#year');
