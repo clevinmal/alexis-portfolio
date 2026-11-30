@@ -687,6 +687,20 @@
     paRO.observe(paTrack);
   }
 
+  /* ---------- About portrait: role chips shift with the cursor (parallax) ---------- */
+  const aboutPortrait = $('.about-portrait');
+  if (aboutPortrait && canHover && !reduceMotion) {
+    aboutPortrait.addEventListener('pointermove', (e) => {
+      const r = aboutPortrait.getBoundingClientRect();
+      aboutPortrait.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      aboutPortrait.style.setProperty('--py', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    });
+    aboutPortrait.addEventListener('pointerleave', () => {
+      aboutPortrait.style.setProperty('--px', '0');
+      aboutPortrait.style.setProperty('--py', '0');
+    });
+  }
+
   /* ---------- Footer year ---------- */
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();

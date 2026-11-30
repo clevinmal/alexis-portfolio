@@ -41,6 +41,7 @@
     "address": { "@type": "PostalAddress", "addressLocality": "Dasmariñas", "addressRegion": "Cavite", "addressCountry": "PH" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Kolehiyo ng Lungsod ng Dasmariñas" },
     "image": "assets/alexis-portrait.webp",
+    "hasCredential": [{ "@type": "EducationalOccupationalCredential", "name": "Python Essentials 1", "credentialCategory": "badge", "recognizedBy": { "@type": "Organization", "name": "Cisco" } }, { "@type": "EducationalOccupationalCredential", "name": "Python Essentials 2", "credentialCategory": "badge", "recognizedBy": { "@type": "Organization", "name": "Cisco" } }, { "@type": "EducationalOccupationalCredential", "name": "Core Generative AI Skills", "credentialCategory": "badge", "recognizedBy": { "@type": "Organization", "name": "Cisco" } }, { "@type": "EducationalOccupationalCredential", "name": "AI Power User Launchpad", "credentialCategory": "badge", "recognizedBy": { "@type": "Organization", "name": "Cisco" } }, { "@type": "EducationalOccupationalCredential", "name": "Find Insights with AI", "credentialCategory": "badge", "recognizedBy": { "@type": "Organization", "name": "Cisco" } }, { "@type": "EducationalOccupationalCredential", "name": "Digital Awareness", "credentialCategory": "badge", "recognizedBy": { "@type": "Organization", "name": "Cisco" } }],
     "knowsAbout": ["PHP", "Node.js", "Python", "JavaScript", "MySQL", "React", "React Native", "Flutter", "Technical SEO", "Social media marketing", "AI chatbot integration", "Claude Code", "AI-assisted development"]
   }
   </script>
@@ -350,7 +351,7 @@
       </div>
 
       <!-- Featured: SmartPropertyPH, compact case study (tabs swap real screens; phone shows the mobile layout) -->
-      <article class="solid sp-case" data-reveal>
+      <article class="glass glass-read sp-case" data-reveal>
         <div class="grid gap-10 p-5 sm:p-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-12 lg:p-9">
 
           <!-- Visual: tabbed browser + phone -->
@@ -419,7 +420,7 @@
 
       <!-- More projects -->
       <div class="mt-4 grid gap-4 md:grid-cols-2">
-        <article class="solid group flex flex-col overflow-hidden" data-reveal>
+        <article class="glass glass-read group flex flex-col overflow-hidden" data-reveal>
           <a href="https://lingap-animal-bite-center.netlify.app/" target="_blank" rel="noopener" class="block p-3" tabindex="-1" aria-hidden="true">
             <div class="browser">
               <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">lingap-animal-bite-center.netlify.app</span></div>
@@ -437,7 +438,7 @@
           </div>
         </article>
 
-        <article class="solid group flex flex-col overflow-hidden" data-reveal>
+        <article class="glass glass-read group flex flex-col overflow-hidden" data-reveal>
           <a href="https://professional-plumbers-denver.netlify.app/" target="_blank" rel="noopener" class="block p-3" tabindex="-1" aria-hidden="true">
             <div class="browser">
               <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">professional-plumbers-denver.netlify.app</span></div>
@@ -681,32 +682,77 @@
 
     <!-- ===================== ABOUT ===================== -->
     <section id="about" class="section">
-      <div class="grid gap-4 md:grid-cols-5">
-        <figure class="glass portrait relative overflow-hidden md:col-span-2" data-reveal>
+      <div class="grid items-start gap-4 md:grid-cols-5">
+
+        <!-- Portrait with floating role chips (they drift, and shift with the cursor) -->
+        <figure class="glass portrait about-portrait relative overflow-hidden md:sticky md:top-24 md:col-span-2" data-reveal>
           <img src="assets/alexis-portrait.webp" alt="Portrait of Alexis Clevin Maleniza in a dark suit and tie" width="800" height="1000" loading="lazy"
-               class="block h-full max-h-[34rem] w-full object-cover object-top">
-          <figcaption class="glass absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm">
-            <span class="font-medium">Alexis Clevin M. Maleniza</span>
-            <span class="flex items-center gap-2 text-muted"><span class="status-dot"></span>Cavite, PH</span>
+               class="block aspect-[4/5] w-full object-cover object-top">
+          <span class="float-chip" style="--x:-1;--y:-1;--t:6s;top:9%;left:5%">Full-stack developer</span>
+          <span class="float-chip" style="--x:1;--y:-.4;--t:7s;top:58%;right:4%">Social media manager</span>
+          <span class="float-chip" style="--x:-.6;--y:1;--t:6.5s;top:72%;left:5%"><i class="ico" style="--i:url(/assets/icons/claude.svg)"></i>Claude Code</span>
+          <figcaption class="glass absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl px-4 py-3 text-sm">
+            <span class="flex items-center gap-2 font-medium"><span class="status-dot"></span>Open to full-stack roles</span>
+            <span class="text-muted">Dasmariñas, Cavite</span>
           </figcaption>
         </figure>
 
-        <div class="solid flex flex-col justify-between gap-8 p-6 sm:p-8 md:col-span-3" data-reveal>
-          <div>
-            <h2 class="section-title">About</h2>
-            <p class="mt-5 max-w-prose text-lg leading-relaxed">
-              I'm Alexis, a full-stack web and app developer from Dasmariñas, Cavite. At JAS Realty I build and maintain SmartPropertyPH, a live real-estate listing platform, and I also run the social channels that bring people to it. That mix means I think about both halves of a website: how it's built, and how people find it.
-            </p>
-            <p class="mt-4 max-w-prose leading-relaxed text-muted">
-              Outside SmartPropertyPH I design sample sites for other industries, like an animal bite clinic and a Denver plumbing company, to sharpen how I write, lay out and structure pages for search. On the app side I work in React, React Native and Flutter, and I'm studying Information Systems at Kolehiyo ng Lungsod ng Dasmariñas.
-            </p>
-            <a href="assets/Alexis-Maleniza-Resume.pdf" class="btn-ghost mt-6" download>Download resume <span aria-hidden="true">↓</span></a>
+        <!-- Story -->
+        <div class="glass glass-read p-6 sm:p-8 md:col-span-3" data-reveal>
+          <p class="label">About</p>
+          <h2 class="section-title mt-2">From the first line of code to the first customer.</h2>
+
+          <p class="mt-6 max-w-prose text-lg leading-relaxed">
+            I'm Alexis, a full-stack developer and social media manager from Dasmariñas, Cavite. I build web and mobile apps with React, Node.js, PHP, Python and SQL, then run the content, campaigns and SEO that bring people to them.
+          </p>
+          <p class="mt-4 max-w-prose leading-relaxed text-muted">
+            At JAS Realty I build and grow SmartPropertyPH, a live property platform with an AI chatbot, and I manage social accounts for real estate, a thrift brand and a tech services business. I ship faster with Claude Code every day, and I'm studying Information Systems at Kolehiyo ng Lungsod ng Dasmariñas.
+          </p>
+          <p class="about-drive mt-5 max-w-prose">
+            <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5 14.3 9.7 22.5 12l-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z" fill="currentColor"/></svg></span>
+            <span>I'm a problem solver at heart, and I do my best work in competitive, fast-moving teams.</span>
+          </p>
+
+          <!-- Build → Grow → Convert -->
+          <ol class="mt-8 grid gap-3 sm:grid-cols-3" aria-label="What I cover">
+            <li class="pillar">
+              <p class="label">Build</p>
+              <p class="mt-1.5 font-semibold">Web and mobile apps</p>
+              <p class="mt-1.5 text-sm text-muted">Full-stack builds with React, Node.js, PHP, Python and SQL, from interface to deploy.</p>
+            </li>
+            <li class="pillar">
+              <p class="label">Grow</p>
+              <p class="mt-1.5 font-semibold">Content and search</p>
+              <p class="mt-1.5 text-sm text-muted">Short-form video, design and SEO that put the product in front of the right people.</p>
+            </li>
+            <li class="pillar">
+              <p class="label">Convert</p>
+              <p class="mt-1.5 font-semibold">Inquiries to sales</p>
+              <p class="mt-1.5 text-sm text-muted">Replies, follow-up and lead handling that turn attention into customers.</p>
+            </li>
+          </ol>
+
+          <!-- Credentials -->
+          <div class="mt-8 border-t border-line pt-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <p class="label">Certifications · Cisco</p>
+              <a class="text-sm text-muted underline decoration-line underline-offset-4 hover:text-ink" href="https://www.credly.com/users/alexis-clevin-maleniza" target="_blank" rel="me noopener">Verified on Credly ↗</a>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-3" aria-label="Credly badges">
+              <li><a class="badge" href="https://www.credly.com/badges/a7c8a631-ff34-4fa4-8b03-469f20167d56/public_url" target="_blank" rel="noopener" data-name="Python Essentials 1"><img src="/assets/credly/python-essentials-1.webp" alt="Python Essentials 1 badge, Cisco" width="240" height="240" loading="lazy"></a></li>
+              <li><a class="badge" href="https://www.credly.com/badges/83582afa-03ba-4cb5-b83f-002861202ca4/public_url" target="_blank" rel="noopener" data-name="Python Essentials 2"><img src="/assets/credly/python-essentials-2.webp" alt="Python Essentials 2 badge, Cisco" width="240" height="240" loading="lazy"></a></li>
+              <li><a class="badge" href="https://www.credly.com/badges/5e5c1648-1378-4338-b863-5bb1e1522fd2/public_url" target="_blank" rel="noopener" data-name="Core Generative AI Skills"><img src="/assets/credly/core-generative-ai-skills.webp" alt="Core Generative AI Skills badge, Cisco" width="240" height="240" loading="lazy"></a></li>
+              <li><a class="badge" href="https://www.credly.com/badges/d57833e6-77d8-416d-9007-ca781401196c/public_url" target="_blank" rel="noopener" data-name="AI Power User Launchpad"><img src="/assets/credly/ai-power-user-launchpad.webp" alt="AI Power User Launchpad badge, Cisco" width="240" height="240" loading="lazy"></a></li>
+              <li><a class="badge" href="https://www.credly.com/badges/d9e4b552-b060-4756-b3cc-85c989ac1f17/public_url" target="_blank" rel="noopener" data-name="Find Insights with AI"><img src="/assets/credly/find-insights-with-ai.webp" alt="Find Insights with AI badge, Cisco" width="240" height="240" loading="lazy"></a></li>
+              <li><a class="badge" href="https://www.credly.com/badges/2b0aab67-6512-4932-8604-b5b82ecbbe40/public_url" target="_blank" rel="noopener" data-name="Digital Awareness"><img src="/assets/credly/digital-awareness.webp" alt="Digital Awareness badge, Cisco" width="240" height="240" loading="lazy"></a></li>
+            </ul>
+            <p class="mt-5 text-sm"><span class="label mr-2">Education</span>BS Information Systems · Kolehiyo ng Lungsod ng Dasmariñas</p>
           </div>
-          <ul class="grid gap-3 text-sm sm:grid-cols-3">
-            <li class="border-t border-line pt-3"><span class="label block">Web</span>PHP, JavaScript, SQL</li>
-            <li class="border-t border-line pt-3"><span class="label block">Apps</span>React, React Native, Flutter</li>
-            <li class="border-t border-line pt-3"><span class="label block">Growth</span>SEO, analytics, content</li>
-          </ul>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#contact" class="btn-ink">Hire me <span aria-hidden="true">→</span></a>
+            <a href="assets/Alexis-Maleniza-Resume.pdf" class="btn-ghost" download>Download resume <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -715,7 +761,7 @@
     <section id="experience" class="section">
       <h2 class="section-title mb-8" data-reveal>Experience</h2>
 
-      <div class="solid divide-y divide-line" data-reveal>
+      <div class="glass glass-read divide-y divide-line" data-reveal>
         <article class="grid gap-4 p-6 sm:grid-cols-[11rem_1fr] sm:gap-8 sm:p-8">
           <p class="font-mono text-sm text-muted">2024 to present</p>
           <div>
