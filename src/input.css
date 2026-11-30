@@ -720,3 +720,10 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-read { background: var(--surface); }
 }
+
+/* Footer links: muted, with an underline that draws in on hover */
+@layer components {
+  .footer-link { color: var(--muted); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+                 transition: color .2s, background-size .3s cubic-bezier(.2,.7,.2,1); padding-bottom: 1px; }
+  .footer-link:hover, .footer-link:focus-visible { color: var(--ink); background-size: 100% 1px; }
+}

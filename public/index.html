@@ -870,10 +870,39 @@
     </section>
   </main>
 
-  <footer class="mx-auto mt-20 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-line px-4 py-8 text-sm text-muted sm:px-6">
-    <p>© <span id="year"></span> Alexis Clevin M. Maleniza</p>
-    <p>Built with HTML, Tailwind CSS &amp; JavaScript. Hosted on Netlify.</p>
-    <a href="#top" class="hover:text-ink">Back to top ↑</a>
+  <footer class="mx-auto mt-20 max-w-6xl px-4 pb-8 sm:px-6">
+    <div class="glass glass-read grid gap-8 p-6 sm:p-8 md:grid-cols-2">
+      <div>
+        <p class="text-lg font-semibold tracking-tight">Alexis Clevin Maleniza</p>
+        <p class="mt-1 text-sm text-muted">Full-stack developer &amp; social media manager</p>
+        <p class="mt-4 flex items-center gap-2 text-sm"><span class="status-dot"></span>Open to full-stack roles &amp; freelance</p>
+        <a href="#contact" class="btn-ink btn-sm mt-5">Get in touch <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid-cols-2 gap-6 md:justify-items-end">
+        <nav aria-label="Footer">
+          <p class="label">Explore</p>
+          <ul class="mt-3 grid gap-2 text-sm">
+            <li><a class="footer-link" href="#work">Work</a></li>
+            <li><a class="footer-link" href="#content">Content</a></li>
+            <li><a class="footer-link" href="#about">About</a></li>
+            <li><a class="footer-link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="label">Elsewhere</p>
+          <ul class="mt-3 grid gap-2 text-sm">
+            <li><a class="footer-link" href="https://github.com/clevinmal" target="_blank" rel="me noopener">GitHub ↗</a></li>
+            <li><a class="footer-link" href="https://www.linkedin.com/in/alexis-clevin-maleniza-649275451/" target="_blank" rel="me noopener">LinkedIn ↗</a></li>
+            <li><a class="footer-link" href="https://www.credly.com/users/alexis-clevin-maleniza" target="_blank" rel="me noopener">Credly ↗</a></li>
+            <li><a class="footer-link" href="https://drive.google.com/drive/folders/1A1vW4A-cLXvr2WdHUdvH7taYa075bNoz" target="_blank" rel="noopener">Creative portfolio ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 px-1 text-sm text-muted">
+      <p>© <span id="year"></span> · Designed and built by me with Tailwind CSS, JavaScript and Claude Code.</p>
+      <a href="#top" class="footer-link">Back to top ↑</a>
+    </div>
   </footer>
   <!-- Media viewer for the Social & content section -->
   <dialog id="lightbox" class="lightbox" aria-label="Media viewer">
