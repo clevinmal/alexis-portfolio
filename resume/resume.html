@@ -6,86 +6,122 @@
 <!--
   Source for public/assets/Alexis-Maleniza-Resume.pdf
   Edit this file, then run: npm run resume
-  To add a profile link, put the real URL in the matching href below.
+  The mobile app client is private: keep their name out of this file.
 -->
 <style>
-  @page { size: Letter; margin: 0.45in 0.65in 0.4in; }
+  @page { size: Letter; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.4pt; line-height: 1.34; color: #222a35; }
-  a { color: #2f5d9a; }
-  h1 { font-size: 22pt; line-height: 1.05; letter-spacing: .2pt; color: #1b2a41; }
-  .role { margin-top: 3pt; font-size: 10pt; font-weight: 700; color: #2f5d9a; text-transform: uppercase; letter-spacing: .1pt; }
-  .contact { margin-top: 6pt; color: #5a6270; }
-  .links { margin-top: 1pt; color: #5a6270; }
-  .links a, .links span { color: #2f5d9a; text-decoration: underline; }
-  .links span { text-decoration: none; }
-  .sep { color: #9aa1ab; margin: 0 4pt; text-decoration: none !important; }
-  h2 { margin-top: 9pt; padding-bottom: 2.5pt; border-bottom: .75pt solid #dde1e6; font-size: 11pt; color: #1b2a41; text-transform: uppercase; letter-spacing: .1pt; }
-  p.summary, .skills, .job, .proj, .edu { margin-top: 5pt; }
-  .skills p { margin-top: 1.5pt; }
-  b { color: #1b2a41; }
-  .job-title { font-weight: 700; color: #1b2a41; }
-  ul { margin-top: 3pt; padding-left: 12pt; }
-  li { margin-top: 1.5pt; padding-left: 2pt; }
-  li::marker { color: #5a6270; }
-  .proj-title a { font-weight: 700; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.1pt; line-height: 1.32; color: #222a35; }
+  .page { position: relative; height: 11in; padding: .5in .7in .6in; overflow: hidden; }
+  .page + .page { break-before: page; }
+  a { color: #2f5597; }
+  header { text-align: center; }
+  h1, .name { font-size: 21pt; font-weight: 700; line-height: 1.1; color: #17365d; }
+  .role { margin-top: 2pt; font-size: 10pt; font-weight: 700; color: #2f5597; }
+  .contact { margin-top: 3pt; color: #5a6270; }
+  h2 { margin-top: 10pt; padding-bottom: 3pt; border-bottom: .75pt solid #d5e0ee; font-size: 11.5pt; color: #17365d; text-transform: uppercase; }
+  h3 { margin-top: 6pt; font-size: 9.8pt; color: #222a35; }
+  h4 { margin-top: 4pt; font-size: 9.4pt; color: #2f5597; text-transform: uppercase; }
+  h3 em { font-style: normal; color: #2f5597; }
+  h2 + p, h2 + table { margin-top: 5pt; }
+  table { border-collapse: collapse; }
+  th { width: 1.35in; text-align: left; vertical-align: top; }
+  th, td { padding: 1.8pt 0; }
+  .tech, .links { margin-top: 2pt; color: #5a6270; }
+  ul { margin-top: 2pt; padding-left: 12pt; }
+  li { margin-top: 2pt; }
+  footer { position: absolute; inset: auto .65in .35in; display: flex; justify-content: space-between; padding-top: 5pt; border-top: .75pt solid #d5e0ee; font-size: 8pt; color: #5a6270; }
 </style>
 </head>
 <body>
-  <h1>ALEXIS CLEVIN M. MALENIZA</h1>
-  <p class="role">Full-Stack Web &amp; App Developer | Social Media &amp; Digital Marketing</p>
-  <p class="contact">Dasmariñas, Cavite, Philippines<span class="sep">|</span>0967 340 5037<span class="sep">|</span>acmaleniza@kld.edu.ph</p>
-  <p class="links">
-    <a href="https://www.linkedin.com/in/alexis-clevin-maleniza-649275451/">LinkedIn</a><span class="sep">|</span><a href="https://github.com/clevinmal">GitHub</a><span class="sep">|</span><a href="https://www.credly.com/users/alexis-clevin-maleniza">Credly</a><span class="sep">|</span><a href="https://drive.google.com/drive/folders/1A1vW4A-cLXvr2WdHUdvH7taYa075bNoz">Creative Portfolio</a><span class="sep">|</span><a href="https://smartpropertyph.com/">smartpropertyph.com</a>
-  </p>
+<section class="page">
+  <header>
+    <h1>ALEXIS CLEVIN M. MALENIZA</h1>
+    <p class="role">FULL-STACK DEVELOPER | PHP 8.2 · NODE.JS · REACT NATIVE · REST APIs</p>
+    <p class="contact">Dasmariñas, Cavite, Philippines | 0967 340 5037 | acmaleniza@kld.edu.ph</p>
+    <p class="contact"><a href="https://www.linkedin.com/in/alexis-clevin-maleniza-649275451/">LinkedIn</a> | <a href="https://github.com/clevinmal">GitHub</a> | <a href="https://www.credly.com/users/alexis-clevin-maleniza">Credly</a> | <a href="https://drive.google.com/drive/folders/1A1vW4A-cLXvr2WdHUdvH7taYa075bNoz">Creative Portfolio</a> | <a href="https://alexis-maleniza.netlify.app/">Portfolio</a></p>
+  </header>
 
   <h2>Professional Summary</h2>
-  <p class="summary">
-    Full-Stack Web and App Developer seeking a full-stack developer role, with hands-on experience developing and maintaining
-    SmartPropertyPH, a live real-estate listing and lead-generation platform with AI chatbot integration. Works across front-end
-    and back-end development using PHP, Node.js, Python, JavaScript, and SQL, and builds web and mobile apps with React, React Native, and Flutter.
-    Proficient in AI-assisted development with Claude Code. Also experienced in social media marketing, content creation,
-    technical SEO, website performance optimization, and customer support.
-  </p>
+  <p>Full-Stack Developer with 4+ years of development experience spanning web applications, backend development, REST APIs and mobile application development. Began building freelance websites with WordPress and Wix during Grade 12, progressing into PHP 8.2/MySQL applications and custom MVC architecture. Contributed to SmartPropertyPH, a live real-estate listing and lead-generation platform associated with approximately PHP 10 million in cumulative transactions, and is currently developing a modular React Native application with Expo and a Node.js backend for a private client. Brings complementary experience in technical SEO, analytics and digital content.</p>
 
-  <h2>Core Skills</h2>
-  <div class="skills">
-    <p><b>Web &amp; App Development:</b> HTML, CSS, JavaScript, PHP, Node.js, Python, React, React Native, Flutter</p>
-    <p><b>Databases &amp; Real-Time:</b> MySQL, PostgreSQL, NoSQL, Redis, Socket.IO</p>
-    <p><b>AI-Assisted Development:</b> Claude Code (proficient), AI chatbot integration</p>
-    <p><b>Social Media &amp; Marketing:</b> Social media management, content creation, real-estate marketing, lead generation, SEO, Google Search Console, Google Analytics</p>
-    <p><b>Creative &amp; AI Tools:</b> Canva, CapCut, ChatGPT, Claude, Buffer, Meta Business Suite, TikTok Studio</p>
-    <p><b>Development &amp; Deployment:</b> Git, GitHub, Visual Studio Code, Figma, Namecheap, Netlify, domain and SSL configuration</p>
-  </div>
+  <h2>Development Skills</h2>
+  <table>
+    <tr><th>Backend &amp; APIs</th><td>PHP 8.2, Node.js, JavaScript, REST API endpoint development, third-party API integration</td></tr>
+    <tr><th>Web &amp; Mobile</th><td>HTML5, CSS3, React, React Native, Expo, Flutter, Tailwind CSS, Bootstrap</td></tr>
+    <tr><th>Data &amp; Real-Time</th><td>MySQL, Redis, PostgreSQL, NoSQL, Socket.IO</td></tr>
+    <tr><th>Infrastructure</th><td>Docker, Git, GitHub, Visual Studio Code, Netlify, Figma, Namecheap, DNS, SSL, deployment support</td></tr>
+    <tr><th>CMS</th><td>WordPress, Wix, PHP customization</td></tr>
+  </table>
+
+  <h2>Digital Marketing Skills</h2>
+  <p><b>SEO &amp; Analytics:</b> Technical and on-page SEO, website audits, Google Search Console, Google Analytics. <b>Content &amp; Social:</b> Content planning and publishing, Facebook, Instagram, TikTok, YouTube, Canva and CapCut.</p>
 
   <h2>Professional Experience</h2>
-  <div class="job">
-    <p class="job-title">JAS REALTY | Part-Time Full-Stack Web Developer &amp; Digital Marketing Specialist | 2024–Present</p>
-    <ul>
-      <li>Develop and maintain front-end and back-end functionality for SmartPropertyPH, a live real-estate listing and lead-generation platform.</li>
-      <li>Implement website features using PHP and JavaScript, and support domain integration and SSL configuration through Namecheap.</li>
-      <li>Improve search visibility and website performance through technical SEO, on-page optimization, speed audits, and Google Search Console and Google Analytics monitoring.</li>
-      <li>Manage digital content across Facebook, Instagram, TikTok, and YouTube, including planning, publishing, and platform management.</li>
-      <li>Create visual and short-form promotional content using Canva and CapCut for real-estate campaigns.</li>
-      <li>Assist with lead generation and customer inquiries, supporting prospective clients with property information and initial discussions.</li>
-    </ul>
-  </div>
+  <h3>Part-Time Full-Stack Web Developer &amp; Digital Marketing Specialist | JAS Realty | Mar 2022 – Aug 2026</h3>
+  <h4>Full-Stack Web Development</h4>
+  <ul>
+    <li>Developed and maintained responsive property-listing pages and backend functionality for SmartPropertyPH using PHP 8.2, MySQL, JavaScript, HTML5 and CSS3, supporting listing presentation and lead-generation workflows.</li>
+    <li>Contributed to custom PHP MVC components, including route definitions, controller logic, reusable views and MySQL-backed data operations.</li>
+    <li>Developed REST API endpoints and integrated third-party REST APIs, enabling structured data exchange between application components and external services.</li>
+    <li>Supported server-side routing, domain/DNS integration, SSL configuration, website maintenance and routine functionality and performance checks.</li>
+  </ul>
+  <h4>Digital Marketing &amp; SEO</h4>
+  <ul>
+    <li>Executed technical and on-page SEO tasks, including website audits, page optimization and speed checks; monitored search and website performance using Google Search Console and Google Analytics.</li>
+    <li>Planned and published content across Facebook, Instagram, TikTok and YouTube; produced real-estate campaign graphics and short-form videos using Canva and CapCut.</li>
+    <li>Supported property lead generation and initial inquiries by sharing relevant listing information and assisting with customer discussions.</li>
+  </ul>
+  <h3>Freelance Website Developer | WordPress &amp; Wix | Early experience beginning in Grade 12</h3>
+  <ul>
+    <li>Built and customized freelance websites using WordPress and Wix, creating page layouts and organizing site content to meet client and project requirements.</li>
+    <li>Handled website setup, CMS page customization, content management and publishing for independent website projects.</li>
+  </ul>
+  <footer><span>Alexis Clevin M. Maleniza | Full-Stack Developer</span><span>Page 1</span></footer>
+</section>
 
-  <h2>Selected Project</h2>
-  <div class="proj">
-    <p class="proj-title"><a href="https://smartpropertyph.com/">SmartPropertyPH</a> <b>| Real-Estate Property Listing &amp; Lead-Generation Platform</b></p>
-    <ul>
-      <li>Developed front-end and back-end functionality for a live property platform presenting real-estate listings across Cavite and other Philippine locations.</li>
-      <li>Built the platform's front end and back end in PHP, JavaScript, and SQL, including property search, online unit reservations, and site-visit booking.</li>
-      <li>Integrated an AI chatbot that helps visitors with property inquiries directly on the site.</li>
-      <li>Supported domain integration, SSL setup, SEO improvements, and website performance optimization.</li>
-    </ul>
-  </div>
+<section class="page">
+  <header>
+    <p class="name">ALEXIS CLEVIN M. MALENIZA</p>
+    <p class="role">SELECTED APPLICATION DEVELOPMENT PROJECTS</p>
+    <p class="contact">Full-stack web development · Mobile application development · Backend &amp; API engineering</p>
+  </header>
 
-  <h2>Certifications</h2>
-  <p class="edu"><b>Cisco</b> (verified on <a href="https://www.credly.com/users/alexis-clevin-maleniza">Credly</a>): Python Essentials 1, Python Essentials 2, Core Generative AI Skills, AI Power User Launchpad, Find Insights with AI, Digital Awareness</p>
+  <h2>Selected Projects</h2>
+  <h3>Modular Mobile Business Application | <em>Active Development · Private Client</em></h3>
+  <p class="tech"><b>Technology:</b> React Native, Expo, Node.js, Docker, Socket.IO and Redis</p>
+  <ul>
+    <li>Developing a large, modular React Native application using Expo, supported by a Node.js backend, with multiple interconnected modules and an ERP-oriented scope.</li>
+    <li>Contributing across mobile application and backend development, including implementation and integration of application functionality across connected modules.</li>
+    <li>Working with Socket.IO, Redis and Docker as part of the project technology stack.</li>
+  </ul>
+  <p class="links"><b>Public case study:</b> <a href="https://github.com/clevinmal/modular-mobile-app-case-study">GitHub Documentation</a></p>
+
+  <h3>SmartPropertyPH — Real-Estate Listing, Lead-Generation &amp; AI Chatbot Platform | <em>Live Production</em></h3>
+  <p class="tech"><b>Technology:</b> PHP 8.2, MySQL, JavaScript, HTML5, CSS3, custom PHP MVC and REST APIs</p>
+  <ul>
+    <li>Contributed to a live production platform with property listings across Cavite and other Philippine locations, lead-generation workflows and AI-powered chatbot assistance for website visitors.</li>
+    <li>Developed and maintained PHP 8.2 application functionality in a custom MVC structure, working with routing, controller logic, reusable views and MySQL-backed property data.</li>
+    <li>Developed REST API endpoints and integrated third-party REST APIs; supported XML sitemap management, metadata and canonical URLs, and server-side redirects.</li>
+    <li>Platform-supported cumulative real-estate transactions: approximately <b>PHP 10 million</b>. This is platform-level business impact, not a claim of personally closed sales.</li>
+  </ul>
+  <p class="links"><b>Project links:</b> <a href="https://smartpropertyph.com/">Live Website</a> | <a href="https://github.com/clevinmal/smartpropertyph-case-study">GitHub Case Study</a></p>
 
   <h2>Education</h2>
-  <p class="edu"><b>Bachelor of Science in Information Systems</b> | Kolehiyo ng Lungsod ng Dasmariñas | Undergraduate</p>
+  <p><b>Bachelor of Science in Information Systems</b> | Kolehiyo ng Lungsod ng Dasmariñas</p>
+
+  <h2>Certifications</h2>
+  <h3>Cisco Networking Academy — Verified Digital Credentials</h3>
+  <ul>
+    <li><b>Web Development:</b> CSS Essentials (Dec 9, 2026); HTML Essentials (Dec 7, 2026).</li>
+    <li><b>Python:</b> Python Essentials 1 and Python Essentials 2 (Nov 22, 2026).</li>
+    <li><b>AI:</b> AI Power User Launchpad, Core Generative AI Skills and Find Insights with AI (Nov 5, 2026).</li>
+    <li><b>Digital Awareness:</b> Digital Awareness (Nov 20, 2026).</li>
+  </ul>
+
+  <h2>Additional Professional Strengths</h2>
+  <p>Complementary experience in technical and on-page SEO, Google Search Console, Google Analytics, social media content planning and publishing, creative production with Canva and CapCut, and property lead-generation support.</p>
+  <footer><span>Alexis Clevin M. Maleniza | Full-Stack Developer</span><span>Page 2</span></footer>
+</section>
 </body>
 </html>

@@ -6,7 +6,7 @@ const out = 'public/assets/icons';
 await mkdir(out, { recursive: true });
 
 const brands = ['react', 'javascript', 'tailwindcss', 'html5', 'php', 'nodedotjs', 'python', 'socketdotio', 'mysql',
-  'postgresql', 'redis', 'flutter', 'github', 'netlify', 'claude',
+  'postgresql', 'redis', 'flutter', 'expo', 'docker', 'github', 'netlify', 'claude',
   'facebook', 'instagram', 'tiktok', 'youtube', 'buffer', 'meta'];
 for (const slug of brands) await copyFile(`node_modules/simple-icons/icons/${slug}.svg`, `${out}/${slug}.svg`);
 

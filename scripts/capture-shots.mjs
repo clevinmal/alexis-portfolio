@@ -1,5 +1,6 @@
 // Captures long screenshots of each project for the panning browser frames.
 // Run with: npm run shots   (then: npm run images)
+// Just one site: npm run shots -- kulas   (then: npm run images -- kulas)
 import puppeteer from 'puppeteer-core';
 import { existsSync } from 'node:fs';
 
@@ -16,7 +17,8 @@ const sites = [
   ['https://smartpropertyph.com/', 'raw/smartproperty-full.png'],
   ['https://lingap-animal-bite-center.netlify.app/', 'raw/lingap-full.png'],
   ['https://professional-plumbers-denver.netlify.app/', 'raw/plumbers-full.png'],
-];
+  ['https://kulas-barbershop-demo.netlify.app/', 'raw/kulas-full.png'],
+].filter(([, out]) => out.includes(process.argv[2] ?? ''));
 const MAX_HEIGHT = 4200; // about 4.5 screens is plenty for a preview
 
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true });

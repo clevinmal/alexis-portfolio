@@ -13,8 +13,11 @@
     metaTheme?.setAttribute('content', t === 'dark' ? '#111110' : '#f4f2ee');
   };
   applyTheme(root.dataset.theme || 'light');
-  themeBtn?.addEventListener('click', (e) => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  let themeVT = null;
+  let theme = root.dataset.theme; // the latest choice, even if its switch hasn't been drawn yet
+  const toggleTheme = (e) => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    theme = next;
     const swap = () => {
       applyTheme(next);
       try { localStorage.setItem('theme', next); } catch (err) {}
@@ -22,17 +25,32 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!document.startViewTransition || reduce) return swap();
 
-    // Circular reveal from the button (View Transitions API).
+    // Reveal the new theme (View Transitions API). Everything else holds still meanwhile, so each frame only draws the reveal.
+    root.classList.add('theme-swap');
     const r = themeBtn.getBoundingClientRect();
     const x = e.clientX || r.left + r.width / 2;
     const y = e.clientY || r.top + r.height / 2;
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(swap).ready.then(() => {
+    const vt = document.startViewTransition(swap);
+    themeVT = vt;
+    vt.ready.then(() => {
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
         { duration: 550, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
       );
     }).catch(() => {});
+    vt.finished.finally(() => {
+      if (themeVT !== vt) return; // a quick second click took over
+      themeVT = null;
+      root.classList.remove('theme-swap');
+    });
+  };
+  themeBtn?.addEventListener('click', toggleTheme);
+  // Mid-transition the browser sends every click to <html>, so check whether it landed on the button.
+  document.addEventListener('click', (e) => {
+    if (!themeVT || !themeBtn || e.target !== root) return;
+    const r = themeBtn.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) toggleTheme(e);
   });
 
   /* ---------- Nav name rotator: name, then roles ---------- */
@@ -231,18 +249,29 @@
   };
   if (xp && !reduceMotion) xp.dataset.anim = '';
 
+  // Per-frame values go straight onto the element that needs them. A custom property on <html> would restyle the whole page.
+  const navProgress = $('.nav-progress');
   let ticking = false;
+  let maxScroll = 0;
+  let firstTop = 0;
+  let wasAbove = null;
+  const measurePage = () => {
+    maxScroll = document.documentElement.scrollHeight - innerHeight;
+    firstTop = sections[0]?.offsetTop ?? 0;
+    wasAbove = null;
+  };
   function update() {
     ticking = false;
     const vh = innerHeight;
-    const maxScroll = document.documentElement.scrollHeight - vh;
-    root.style.setProperty('--scroll', maxScroll > 0 ? (scrollY / maxScroll).toFixed(4) : '0');
+    if (navProgress) navProgress.style.scale = `${maxScroll > 0 ? Math.min(1, scrollY / maxScroll).toFixed(4) : 0} 1`;
 
     // Above the first section, no nav link is active.
-    if (sections[0] && scrollY < sections[0].offsetTop - vh * 0.5) {
+    const above = !!sections[0] && scrollY < firstTop - vh * 0.5;
+    if (above && !wasAbove) {
       links.forEach((l) => l.classList.remove('is-active'));
       if (!navList?.matches(':hover')) syncPill();
     }
+    wasAbove = above;
     if (reduceMotion) return;
 
     pans.forEach((p) => {
@@ -265,9 +294,10 @@
   const requestUpdate = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', requestUpdate, { passive: true });
 
-  const relayout = () => { measurePans(); measureXp(); syncPill(); requestUpdate(); };
+  const relayout = () => { measurePage(); measurePans(); measureXp(); syncPill(); requestUpdate(); };
   const layoutRO = new ResizeObserver(relayout);
   layoutRO.observe(document.body);
+  addEventListener('resize', relayout, { passive: true });
   relayout();
 
   // Sections rise in as they arrive; siblings cascade.
@@ -296,7 +326,6 @@
     const scTitle = $('.sc-title', showcase);
     const scDesc = $('.sc-desc', showcase);
     const scGo = $('.sc-go', showcase);
-    const scVideo = $('.sc-phone video', showcase);
     let scCur = 0;
 
     // First paint: the browser's loading bar waits for the tile to rise in.
@@ -317,18 +346,6 @@
       if (scTitle) scTitle.textContent = s.dataset.title;
       if (scDesc) scDesc.textContent = s.dataset.desc;
       if (scGo) { scGo.href = s.getAttribute('href'); scGo.setAttribute('aria-label', `Go to ${s.dataset.title}`); }
-      // The reel only plays while its slide is showing.
-      if (scVideo) {
-        const phone = scVideo.parentElement;
-        if (s.contains(scVideo) && !reduceMotion) {
-          if (!scVideo.src) scVideo.src = scVideo.dataset.src;
-          scVideo.currentTime = 0;
-          scVideo.play().then(() => phone.classList.add('playing')).catch(() => {});
-        } else {
-          scVideo.pause();
-          phone.classList.remove('playing');
-        }
-      }
     };
     showSlide(0);
     scDots.forEach((d, i) => d.addEventListener('click', () => showSlide(i)));
@@ -379,6 +396,130 @@
       selectSpTab(spTabs[(k + d + spTabs.length) % spTabs.length], true);
     });
   });
+
+  /* ---------- Private client app: guided demo ---------- */
+  const ap = $('#mobile-app');
+  if (ap) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SCENE_MS = 7500;
+    const BEATS = [900, 4200]; // when lens 1 and lens 2 open within a scene
+    const steps = $$('.ap-step', ap);
+    const stage = $('#apStage');
+    const tilt = $('.ap-tilt', ap);
+    const glare = $('.ap-glare', ap);
+    const diagram = $('.ap-diagram', ap);
+    const chips = $$('.ap-chip', ap);
+    const pauseBtn = $('.ap-pause', ap);
+    let index = 0;
+    let elapsed = 0;
+    let auto = !reduce;   // moves on by itself until the visitor takes over
+    let paused = false;
+    let visible = false;
+
+    const highlight = (name) => {
+      diagram.classList.toggle('has-hit', !!name);
+      $$('.ap-node', diagram).forEach((n) => n.classList.toggle('is-hit', n.dataset.node === name));
+      chips.forEach((c) => c.classList.toggle('is-hit', c.dataset.node === name));
+    };
+    const show = (k, focus = false) => {
+      index = (k + steps.length) % steps.length;
+      elapsed = 0;
+      steps.forEach((s, n) => {
+        const on = n === index;
+        s.setAttribute('aria-selected', String(on));
+        s.tabIndex = on ? 0 : -1;
+        $('.ap-bar', s).style.transform = 'scaleX(0)';
+      });
+      ap.dataset.beat = reduce && steps[index].dataset.scene !== 'hood' ? 1 : 0;
+      ap.dataset.scene = steps[index].dataset.scene;
+      stage.setAttribute('aria-labelledby', steps[index].id);
+      if (focus) steps[index].focus();
+    };
+    const sync = () => {
+      ap.classList.toggle('is-auto', auto);
+      ap.classList.toggle('is-live', visible && !paused);
+      pauseBtn.classList.toggle('is-off', !auto);
+      pauseBtn.textContent = paused ? 'Play demo' : 'Pause demo';
+    };
+    const pick = (k, focus) => { auto = false; paused = false; highlight(null); show(k, focus); sync(); };
+
+    steps.forEach((s, k) => {
+      s.addEventListener('click', () => pick(k));
+      s.addEventListener('keydown', (e) => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        pick(k + d, true);
+      });
+    });
+    pauseBtn.addEventListener('click', () => { paused = !paused; sync(); });
+
+    // Chips turn the phone over and light up their part of the diagram.
+    const hood = steps.findIndex((s) => s.dataset.scene === 'hood');
+    let hoverTimer;
+    const reveal = (c) => { if (index !== hood || auto) pick(hood); highlight(c.dataset.node); };
+    chips.forEach((c) => {
+      c.addEventListener('click', () => { clearTimeout(hoverTimer); reveal(c); });
+      c.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => reveal(c), 140); // ignore a cursor just passing over
+      });
+      c.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(hoverTimer);
+        highlight(null);
+      });
+    });
+
+    // Swipe on touch screens.
+    let startX = null;
+    let startY = 0;
+    stage.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      startX = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) pick(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    if (!reduce) {
+      // Tilt towards the cursor, with a reflection that follows it.
+      ap.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = stage.getBoundingClientRect();
+        const clamp = (v) => Math.max(-1, Math.min(1, v));
+        const x = clamp((e.clientX - r.left - r.width / 2) / r.width);
+        const y = clamp((e.clientY - r.top - r.height / 2) / r.height);
+        tilt.style.transform = `rotateX(${(y * -8).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg)`;
+        glare.style.transform = `translate(${(x * 25).toFixed(1)}%, ${(y * 25).toFixed(1)}%)`;
+        glare.style.opacity = 1;
+      });
+      ap.addEventListener('pointerleave', () => { tilt.style.transform = ''; glare.style.opacity = 0; });
+
+      let timer;
+      const TICK = 100;
+      const tick = () => {
+        if (paused || document.hidden) return;
+        elapsed += TICK;
+        if (auto && elapsed >= SCENE_MS) return show(index + 1);
+        if (index !== hood) {
+          const beat = String(BEATS.filter((b) => elapsed >= b).length);
+          if (ap.dataset.beat !== beat) ap.dataset.beat = beat;
+        }
+        if (auto) $('.ap-bar', steps[index]).style.transform = `scaleX(${Math.min(1, elapsed / SCENE_MS)})`;
+      };
+      new IntersectionObserver(([en]) => {
+        visible = en.isIntersecting;
+        clearInterval(timer);
+        if (visible) timer = setInterval(tick, TICK);
+        sync();
+      }, { threshold: 0.35 }).observe(stage);
+    }
+    show(0);
+    sync();
+  }
 
   /* ---------- Social & content: reels, graphics, lightbox ---------- */
   const lightbox = $('#lightbox');
